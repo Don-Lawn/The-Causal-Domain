@@ -86,4 +86,38 @@ export class AspectIterator extends BaseIterator {
     }   
 }
 
+// this will navigate Children by role names inside a Collection. 
+export class IterateByRole extends CollectionIterator {
+    constructor(collection) {
+        super(collection, collection.roleMap);
+    }
+    
+    moveAllByRole(role) {
+        for (const member of this.collection.outgoingArcs.filterByRole(role)) {
+            // Move each member's iterator to the next one
+            member.move(role);
+        }
+    }
+
+
+    moveByRole(role){
+            // we have to stop thinking about a current Position.
+            // Each member of the collection is a separate cursor. 
+            // So we need to work through each member, one at a time,  moving its pointer to the next one 
+            // except, there may be 0, 1 or multiple candidates.
+        
+        const candidates = this.collection.filter(role);
+        //so we remove the current member,  and add all candidates to the list of members.
+        this.collection.members.remove(this.current());
+        for (const candidate of candidates) {
+            this.collection.members.add(candidate);
+        }
+        this.currentPos ??= candidate;
+    }
+    
+    moveTo (target) {
+        this.currentPos = target;
+    }
+}
+
 export { BaseIterator as ListIterator };

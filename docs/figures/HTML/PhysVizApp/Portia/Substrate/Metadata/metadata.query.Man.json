@@ -1,0 +1,15 @@
+{
+    "comment":"This is a query filter that returns only men.",
+    "Identity":{
+        "name":"query.men",
+        "type":"query.filter"
+    },
+    "op":"only",
+    "tests":[
+        {
+            "op":"=",
+            "path":"Identity.type",
+            "value":"Thing.Person.Man" 
+        }
+    ]
+}

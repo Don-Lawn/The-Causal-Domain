@@ -6,7 +6,8 @@ import { Index } from "./p-Index.js";
 import { AssertNotImplemented, AssertNotNull } from "./p-assertions.js";
 import { SmartPtr } from "./p-SmartPtr.js";
 import { BaseAspect } from "./p-BaseAspect.js";
-import { ListNav, CollectionIterator   } from "./p-BaseIterator.js";
+import { ListNav, CollectionIterator, IterateByRole } from "./p-BaseIterator.js";
+import { Registry } from "./p-Registry.js";
 
 export class Collection extends BaseAspect {           // a bit like a Table in database.
     constructor(metadata = null ) { 
@@ -23,7 +24,7 @@ export class Collection extends BaseAspect {           // a bit like a Table in 
         // link them up
         this.members.set(identity.id, member); 
         let ch = member.as("Child");
-        ch.setParent(this);
+        //ch.setParent(this);   nee t allow for multiple collectiosn, and no aggrefate with identity.
 
         for (const [fieldName, index] of this.indexes.entries()) {
             const value = Collection._getFieldValue(member, fieldName);
@@ -81,6 +82,33 @@ export class Collection extends BaseAspect {           // a bit like a Table in 
     }
 
     getIterator() {
-        return new CollectionIterator(this);
+        const it = new IterateByRole(this);
+        it.moveTo (this.Start);
+        return it;
     }
+    getParent() {
+        const parent = this.hostPtr?.target;
+        return parent;
+    }
+
+
+    filter(queryName)   {
+        let query = Registry.loadType(queryName);
+        let result = new Collection();
+        for (const test of query.tree.tests) {
+            let iter = this.getIterator();
+            while (iter.move(ListNav.SUCCESSOR)) {
+                let member = iter.current();
+                const value = Collection._getFieldValue(member, test.path);
+                if (value === test.value) {
+                    result.addMember(member);
+                }
+            }
+        }
+        return result;
+    }  
+    
+    setStart (target) {
+        this.Start = target;
+    }  
 }

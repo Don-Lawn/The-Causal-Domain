@@ -46,53 +46,15 @@ export class SmartFactory {
         return result;
     }
 
-    MakeChildThing( name, type, objinstructions=null )
+ 
+    MakeGodThing( name, type, objinstructions = null )
     {   
-        let metadata = {
-            aspects: {
-                "Identity": {
-                    name: name,
-                    type: type,
-                    cls: "Identity"
-                }, // end of Identity
-                "Child":{ cls: "Child" }
-            } // end of aspects
-        }; // end of metadata
-        return this.build(metadata.merge(objinstructions));
-    }
-    MakeBaseThing( name, type, objinstructions = null )
-    {   
-        let metadata = new PropertySet(
-        {
-            aspects: {
-                "Identity": {
-                    name: name,
-                    type: type,
-                    cls: "Identity"
-                } // end of Identity
-            } // end of aspects
-        }); // end of metadata
-    
-        return this.build(metadata.merge(objinstructions));
-    }
+        let metadata =  Registry.loadType("God");
+        metadata.tree.aspects.Identity.name = name;  
+        metadata.tree.aspects.Identity.type = type;
+        metadata.rebuildFlat();
+        metadata.merge(objinstructions);
 
-    MakeParentThing( name, type, objinstructions = null )
-    {   
-        let metadata = new PropertySet({
-            aspects:{
-                "Identity": {
-                    name: name,
-                    type: type,
-                    cls: "Identity"
-                }, // end of Identity
-                "Children": {
-                    name: "Children",
-                    type: "Collection.Children",
-                    cls: "Collection",
-                } // end of Children
-            } // end of aspects
-        });   // end of metadata
-
-        return this.build(metadata.merge(objinstructions));
+        return this.build(metadata);
     }
 }

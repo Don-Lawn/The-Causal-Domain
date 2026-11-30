@@ -1,0 +1,10 @@
+{
+    "comment": "This file tells how to build a Space. It is not yet complete as I will add a bit at a time",
+    "aspects": {
+        "Identity": {
+            "name": "myTestSpace",
+            "type": "Space.Identity",
+            "cls": "Identity"
+        }
+    }
+}

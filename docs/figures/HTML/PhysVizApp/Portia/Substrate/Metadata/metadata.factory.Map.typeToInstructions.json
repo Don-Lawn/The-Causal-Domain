@@ -13,6 +13,7 @@
     "God": "./Metadata/metadata.God.json",
     "Identity": "./Metadata/metadata.capability.Identity.json",
     "Children": "./Metadata/metadata.capability.Children.json",
-    "Child": "./Metadata/metadata.capability.Child.json"
+    "Child": "./Metadata/metadata.capability.Child.json",
+    "query.men": "./Metadata/metadata.query.Man.json"
     
 }
