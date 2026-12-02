@@ -10,3 +10,4 @@ export function AssertNotNull (value, location, message) {
 export function AssertNotImplemented  (location, message) {
     throw new Error(message ?? `Not implemented at ${location}`);
 }
+console.log("Finished loading assertions");

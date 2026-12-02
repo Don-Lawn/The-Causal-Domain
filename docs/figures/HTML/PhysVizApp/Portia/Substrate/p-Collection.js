@@ -1,13 +1,14 @@
 // p-Collection.js
 console.log("Loading Collection");
 
+import { BaseAspect } from "./p-BaseAspect.js";
 import { Identity } from "./p-Identity.js";
 import { Index } from "./p-Index.js";
 import { AssertNotImplemented, AssertNotNull } from "./p-assertions.js";
 import { SmartPtr } from "./p-SmartPtr.js";
-import { BaseAspect } from "./p-BaseAspect.js";
 import { ListNav, CollectionIterator, IterateByRole } from "./p-BaseIterator.js";
 import { Registry } from "./p-Registry.js";
+import { Relation } from "./p-Relation.js";
 
 export class Collection extends BaseAspect {           // a bit like a Table in database.
     constructor(metadata = null ) { 
@@ -19,12 +20,12 @@ export class Collection extends BaseAspect {           // a bit like a Table in 
     }
 
     addMember(member) {  // add the Element to the Collection, and index it according to identity
+        let source = this.hostPtr.target;  // the Collection is the source of the relation
         let identity = member.as("Identity");
         AssertNotNull (identity.id, 'Collection.addMember', `Identity.id is null or undefined`);
-        // link them up
-        this.members.set(identity.id, member); 
-        let ch = member.as("Child");
-        //ch.setParent(this);   nee t allow for multiple collectiosn, and no aggrefate with identity.
+
+        // parent-child arcs
+        Relation.LinkVerticesDirectly(source, member, "member","collection");
 
         for (const [fieldName, index] of this.indexes.entries()) {
             const value = Collection._getFieldValue(member, fieldName);
@@ -32,6 +33,7 @@ export class Collection extends BaseAspect {           // a bit like a Table in 
                 index.addIndexEntry(value, member);
         }
     }
+   
 
 
     // start indexing the field, by fieldName, so that we can find things by that field.
@@ -39,14 +41,13 @@ export class Collection extends BaseAspect {           // a bit like a Table in 
         this.indexes.set(fieldName, new Index(fieldName));
     }
 
-    indexIdentityFields ( ) {
+    indexIdentityFields ( role ) {
         this.indexField("Identity.id");
         this.indexField("Identity.versionNumber");
         this.indexField("Identity.cls");
         this.indexField("Identity.type");
         this.indexField("Identity.name");
     }
-
 
     findThing (fieldName, key) {
         // search for a thing in the Collection that matches the criteria, and return it.

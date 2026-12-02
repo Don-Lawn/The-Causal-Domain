@@ -8,13 +8,9 @@ import { PropertySet } from "./p-propertySet.js";
 import { normalize } from "path";
 
 export class SmartFactory {
-    constructor(type) {
-        this.classInstructions = Registry.loadType(type);
-        AssertNotNull (this.classInstructions, `SmartFactory - No instructions found for type: ${type} 
-            in file "./Metadata/metadata.factory.Map.typeToInstructions.json"`);
-           
+     constructor() {
+         Registry.initialise();
     }
-
 
     async processInstructions(aggr, instructionsPs) {
         if (! instructionsPs)
@@ -34,8 +30,17 @@ export class SmartFactory {
         }
     }
 
-    async build( objInstructions = null) {
+    async build( regItemKey, objInstructions = null) {
         this.objInstructions = objInstructions;
+        this.itemType = Registry.loadVocabItem(regItemKey);
+        let regItem =this.itemTypeContents = await Registry.loadVocabItemContents(regItemKey);
+
+        
+        while (regItem.tree.kind == "capability")  
+            regItem.loadFromFile = await Registry.loadfromFile(regItem.tree.language, regItem.tree.file);    // replace capability with the actual class instructions.
+
+
+        let typeInstructions = await Registry.loadType(regItem.tree.aspects.Identity.type);
         let result = new Aggregate(this.classInstructions, this.objInstructions);
         this.ps = new PropertySet (this.classInstructions);
         //this.objPs = new PropertySet (this.objInstructions);
@@ -58,3 +63,4 @@ export class SmartFactory {
         return this.build(metadata);
     }
 }
+console.log("Finished loading SmartFactory");

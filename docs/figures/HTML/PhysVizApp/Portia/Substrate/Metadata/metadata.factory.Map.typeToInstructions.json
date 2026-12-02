@@ -14,6 +14,6 @@
     "Identity": "./Metadata/metadata.capability.Identity.json",
     "Children": "./Metadata/metadata.capability.Children.json",
     "Child": "./Metadata/metadata.capability.Child.json",
-    "query.men": "./Metadata/metadata.query.Man.json"
-    
+    "query.men": "./Metadata/metadata.query.Man.json",
+    "Envelope": "./Metadata/metadata.Envelope.json"
 }

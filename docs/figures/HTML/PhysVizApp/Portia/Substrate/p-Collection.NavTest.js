@@ -12,16 +12,18 @@ let noone = await sfThing.MakeGodThing("Noone", "Thing.Person.Woman",{aspects:{"
 //await noone.addNewAspect("Child","Child",{aspects: {"Child": "Child"}}  );
 let Don = await sfThing.MakeGodThing("Don", "Thing.Person.Man",{aspects:{"Child":{cls:"Child"}}});
 //await Don.addNewAspect("Child","Child",null);
-Edward.as("Children").addMember(Don);
-Edward.as("Children").addMember(noone);
+//Edward.as("Children").addMember(Don);
+//Edward.as("Children").addMember(noone);
 
+let envFactory= new SmartFactory ("Envelope");
+let env = await envFactory.build();
 let test = new Collection ("test");
 test.setStart(Edward);
-test.addMember(Edward);
-test.addMember(noone);
-test.addMember(Don);
-Relation.LinkVerticesDirectly(Edward, noone, "Child", "Parent");
-Relation.LinkVerticesDirectly(Edward, noone, "Child", "Parent");
+env.as("").addMember(Edward);
+env.as("Collection").addMember(noone);
+env.as("Collection").addMember(Don);
+Relation.LinkVerticesDirectly(Edward, "Father", noone, "Daughter");
+Relation.LinkVerticesDirectly(Edward, "Father", Don, "Son");
 const it = test.getIterator();
 let member = it.currentPos;
 console.log("Member: ", member.as("Identity").name);

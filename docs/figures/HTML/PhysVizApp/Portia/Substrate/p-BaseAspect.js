@@ -1,9 +1,5 @@
-// p-thing.js
-console.log("Loading Thing");
-import { SmartPtr, Arc } from "./p-SmartPtr.js";
-import { Aggregate } from "./p-Aggregate.js";
-import { SmartFactory } from "./p-SmartFactory.js";
-import { Registry } from "./p-Registry.js";
+// p-BaseAspect.js
+console.log("Loading BaseAspect");
 
 export class BaseAspect {
     constructor(cls, metadata) {
@@ -22,3 +18,4 @@ export class BaseAspect {
         return this.hostPtr.as(aspectName);
     }
 }
+console.log("Finished Loading BaseAspect");

@@ -5,7 +5,7 @@
         "type":"query.filter"
     },
     "op":"only",
-    "tests":[
+    "conditions":[
         {
             "op":"=",
             "path":"Identity.type",

@@ -1,0 +1,8 @@
+{
+    "comment": "metadata.Package.json",
+    "capabilities": [
+        "Identity",
+        "Node"
+    ]
+}
+
