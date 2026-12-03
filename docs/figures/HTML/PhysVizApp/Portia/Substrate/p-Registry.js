@@ -35,11 +35,12 @@ export class Registry {
 
     static  loadVocabItemContents(itemKey){
         let item = Registry.loadVocabItem(itemKey);
-        Registry.loadfromFile(item.tree.language, item.tree.file);
+        Registry.loadFromFile(itemKey, item.tree.language, item.tree.file);
         return item;
     }
 
-    static async loadfromFile(itemKey, language,fileName) {
+
+    static async loadFromFile(itemKey, language,fileName) {
         switch (language) {
             case "javascript": {
                 const file = new JSModule(fileName);
@@ -57,12 +58,14 @@ export class Registry {
             }
         }
     }
+
     static loadJsonFile(itemKey, fileName) {   
         const file = new JsonFile(fileName);
         const myText = file.readText();
         const obj = JSON.parse(myText);
-        Registry.vocabItems.addIndexEntry(itemKey, obj);
-        return obj;
+        const ps = new PropertySet(obj);
+        Registry.vocabItems.addIndexEntry(itemKey, ps);
+        return ps;
     }
 
 

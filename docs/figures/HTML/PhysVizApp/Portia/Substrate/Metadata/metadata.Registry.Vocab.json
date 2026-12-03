@@ -41,7 +41,7 @@
     "Collection": { "kind":"capability",
                     "language": "json",
                     "file": "./Metadata/metadata.capability.Children.json",
-                    "Granularity":"aspect"
+                    "granularity":"aspect"
                 },
     "Child":    {   "kind":"class",
                     "language": "JavaScript",
@@ -53,8 +53,8 @@
                     "language": "JavaScript",
                     "file": "./Metadata/metadata.query.Man.json"
                 },
-    "Envelope": {   "kind":"aspect",
+    "Package":  {   "kind":"",
                     "language": "JavaScript",
-                    "file": "./Metadata/metadata.Envelope.json"
+                    "file": "./Metadata/metadata.Package.json"
                 }
 }

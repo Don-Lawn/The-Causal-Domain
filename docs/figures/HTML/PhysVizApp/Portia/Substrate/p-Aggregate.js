@@ -11,15 +11,15 @@ import { ListNav, BaseIterator } from "./p-BaseIterator.js";
 export class Aggregate   // not really the whole aggregate - just the part that acts as the facade and holds the other parts
 
 {
-    constructor(typeInstructions, objInstructions)
+    constructor(buildInstructions)
     {
         // add the parts Collection immediately, so that addPart can use it to keep metadata specufied parts in.
         this.indexAspectToParts = new Index();
         
-        this.typeInstructions = typeInstructions;
+        this.buildInstructions = buildInstructions;
 
-        this.incomingArcs = new Collection();
-        this.outgoingArcs = new Collection();
+ //       this.incomingArcs = new Collection();
+ //       this.outgoingArcs = new Collection();
 
         this.usageCount=0;
 
@@ -33,11 +33,9 @@ export class Aggregate   // not really the whole aggregate - just the part that 
 
 
     async addNewAspect(role, cls, objInstructions) {
-        const sourceFileName = Registry.getFile(cls);
-        AssertNotNull (sourceFileName, 'Aggregate.addNewPart', `Class '${cls}' not found in metadata.roles for aggregate type '${cls}'`); 
+        const module = Registry.loadVocabItemContents(cls);
+        AssertNotNull (module, 'Aggregate.addNewPart', `Class '${cls}' not found in metadata.roles for aggregate type '${cls}'`);
 
-        let module = new JSModule(sourceFileName, cls);
-        await module.load();
         const obj = module.createObject(objInstructions);
         this.addAspect(role, obj);
     }

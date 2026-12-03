@@ -20,7 +20,8 @@ export class SmartFactory {
 
         for (const [aspect, {cls, type, name, part}] of Object.entries(instructionsPs.tree.aspects)) {
             if (part)
-                aggr.addAspect (aspect, part);
+                if (aggr) 
+                    aggr.addAspect (aspect, part);
             else if (cls) {
                 let aspectInstr = instructionsPs.tree.aspects[aspect];
                 await aggr.addNewAspect(aspect, cls, aspectInstr);
@@ -30,34 +31,53 @@ export class SmartFactory {
         }
     }
 
+
+    resolveCapabilities(ps) {
+        AssertNotNull(ps, "SmartFactory.resolveCapabilities - ps is null");
+        if (ps.tree.kind === "capability"){
+            // load the more concrete version of the capability, and merge it into the resolvedPropSet
+            let capabilityInstructions = Registry.loadVocabItemContents(ps.tree.aspects.Identity.type);
+            let resolvedPropset = this.resolveCapabilities(capabilityInstructions);
+            return resolvedPropset;
+        }
+    }
+
+
     async build( regItemKey, objInstructions = null) {
         this.objInstructions = objInstructions;
-        this.itemType = Registry.loadVocabItem(regItemKey);
-        let regItem =this.itemTypeContents = await Registry.loadVocabItemContents(regItemKey);
+        let itemPS = Registry.loadVocabItem(regItemKey);
+        let itemTypePS = Registry.loadJsonFile(regItemKey, itemPS.tree.file);
 
-        
-        while (regItem.tree.kind == "capability")  
-            regItem.loadFromFile = await Registry.loadfromFile(regItem.tree.language, regItem.tree.file);    // replace capability with the actual class instructions.
+        // merge all of them
+        let resolvedPS = this.resolveCapabilities(itemTypePS);
+        itemTypePS.merge(resolvedPS);
+        itemTypePS.merge(objInstructions);
 
-
-        let typeInstructions = await Registry.loadType(regItem.tree.aspects.Identity.type);
-        let result = new Aggregate(this.classInstructions, this.objInstructions);
-        this.ps = new PropertySet (this.classInstructions);
-        //this.objPs = new PropertySet (this.objInstructions);
-        this.ps.merge(objInstructions);
-
-        await this.processInstructions(result, this.ps);
-
+        let result;
+        switch (itemPS.tree.granularity) {
+            case "aspect":
+                //load the aspect definition file
+                let aspectInstr = Registry.loadJsonFile(regItemKey, itemPS.tree.file);
+                //  need something here.
+                await this.processInstructions(null, this.itemTypePS);
+                break;
+            case "aggregate":
+                result = new Aggregate();
+                await this.processInstructions(result, this.itemTypePS);
+                break;
+            default:
+                throw new Error(`SmartFactory.build: Unknown granularity '${this.itemTypePS.tree.granularity}' for item '${regItemKey}'`);
+        }
         return result;
     }
 
  
     MakeGodThing( name, type, objinstructions = null )
     {   
-        let metadata =  Registry.loadType("God");
-        metadata.tree.aspects.Identity.name = name;  
-        metadata.tree.aspects.Identity.type = type;
-        metadata.rebuildFlat();
+        let metadata =  Registry.loadVocabItem("God");
+    //    metadata.tree.aspects.Identity.name = name;  
+    //    metadata.tree.aspects.Identity.type = type;
+    //    metadata.rebuildFlat();
         metadata.merge(objinstructions);
 
         return this.build(metadata);
