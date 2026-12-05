@@ -1,18 +1,18 @@
-// p-child.js
-console.log("Loading Child");
+// p-Member.js
+console.log("Loading Member");
 import { SmartPtr } from "./p-SmartPtr.js";
 import { BaseAspect } from "./p-BaseAspect.js";
 import { AssertNotNull } from "./p-assertions.js";
 
 // this class is an addable aspect for aggregates that are within a Parent aggregate
 // via the collection mechanism.  Not the Aspect mechanism.
-export class Child extends BaseAspect {
+export class Member extends BaseAspect {
 	constructor(cls, metadata) {
 		super(cls, metadata);
 	}
 
 	setParent(parent) {
-		AssertNotNull (parent, 'Child.setParent', `parent is null or undefined`);
+		AssertNotNull (parent, 'Member.setParent', `parent is null or undefined`);
 
 		let parentAggregate = null;
 			

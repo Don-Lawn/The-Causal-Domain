@@ -1,60 +1,57 @@
 {
     "Comment" :  "metadata.Registry.Vocab.json",
-    "Aggregate": {  "kind": "class",
+    "Aggregate": {  "metaLevel": "semantic",
                     "language": "JavaScript",
-                    "file": "./Metadata/metadata.Aggregate.json",
-                    "className": "Aggregate" ,
+                    "file": "./Metadata/metadata.implementation.Aggregate.json",
                     "granularity": "Aggregate"
                 },
-    "Space":    {  "kind": "class",
+    "Space":    {  "metaLevel": "semantic",
                     "language": "JavaScript",
-                    "file": "./Metadata/metadata.Space.json",
+                    "file": "./Metadata/metadata.implementation.Space.json",
                     "className": "Space",
                     "granularity": "Aggregate"
                 },
-    "Thing":    {   "kind": "type",
+    "Node": {       "metaLevel": "semantic",
                     "language": "json",
-                    "file": "./Metadata/metadata.Thing.json" 
+                    "file": "./Metadata/metadata.composition.Node.json" 
                 },
-    "Node": {       "kind": "capability",
+    "Vertex": {    "metaLevel": "semantic",
                     "language": "JavaScript",
-                    "file": "./Metadata/metadata.capability.Node.json" 
+                    "file": "./Metadata/metadata.implementation.Vertex.json",
+                    "granularity":"aspect" 
                 },
-    "Vertex": {    "kind": "capability",
-                    "language": "JavaScript",
-                    "file": "./Metadata/metadata.capability.Vertex.json" 
-                },
-    "Relation": {   "kind": "capability",
+    "Relation": {   "metaLevel": "semantic",
+                    "kind": "capability",
                     "language": "json",
-                    "file": "./Metadata/metadata.capability.Relation.json" 
+                    "file": "./Metadata/metadata.implementation.Relation.json" ,
+                    "granularity":"aspect" 
                 },
-    "God":      {   "kind": "capability",
+    "God":      {   "metaLevel": "semantic",
                     "language": "json",
-                    "file": "./Metadata/metadata.God.json" 
+                    "file": "./Metadata/metadata.composition.God.json" ,
+                    "granularity":"aggregate" 
                 },
-    "Identity": {   "kind": "class",
+    "Identity": {   "metaLevel": "semantic",
                     "language": "JavaScript",
-                    "file": "./Metadata/metadata.capability.Identity.json",
-                    "className": "Identity",
+                    "file": "./Metadata/metadata.implementation.Identity.json",
                     "granularity":"aspect"
                 },
-    "Collection": { "kind":"capability",
+    "Collection": { "metaLevel": "semantic",
                     "language": "json",
-                    "file": "./Metadata/metadata.capability.Children.json",
+                    "file": "./Metadata/metadata.implementation.Collection.json",
                     "granularity":"aspect"
                 },
-    "Child":    {   "kind":"class",
-                    "language": "JavaScript",
-                    "file": "./Metadata/metadata.capability.Child.json",
-                    "cassName": "Child",
-                    "granularity":"aspect"
-                },
-    "query.men":{   "kind":"query",
+    "query.men":{   "metaLevel": "semantic",
+                    "kind":"query",
                     "language": "JavaScript",
                     "file": "./Metadata/metadata.query.Man.json"
                 },
-    "Package":  {   "kind":"",
+    "Package":  {   "metaLevel": "semantic",
                     "language": "JavaScript",
                     "file": "./Metadata/metadata.Package.json"
+                },
+    "Member":   {   "metaLevel": "implementation",
+                    "language": "JavaScript",
+                    "file": "./Metadata/metadata.implementation.Member.json"
                 }
 }

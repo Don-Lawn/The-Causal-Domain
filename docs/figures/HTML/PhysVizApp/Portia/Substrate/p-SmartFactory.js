@@ -32,55 +32,69 @@ export class SmartFactory {
     }
 
 
-    resolveCapabilities(ps) {
-        AssertNotNull(ps, "SmartFactory.resolveCapabilities - ps is null");
-        if (ps.tree.kind === "capability"){
-            // load the more concrete version of the capability, and merge it into the resolvedPropSet
-            let capabilityInstructions = Registry.loadVocabItemContents(ps.tree.aspects.Identity.type);
-            let resolvedPropset = this.resolveCapabilities(capabilityInstructions);
-            return resolvedPropset;
+    resolveComposition(ps) {
+        if (ps.tree.metaLevel !== "composition") {
+            return ps;
         }
+        AssertNotNull(ps, "SmartFactory.resolveComposition - ps is null");
+        let resolvedPropset = new PropertySet();
+        for (const capabilityName of ps.tree.capabilities) {
+            console.log(capabilityName);
+            // load the more concrete version of the capability, and merge it into the resolvedPropSet
+            let capabilityInstructions = Registry.loadVocabItemContents(capabilityName);
+            let resolvedCapabilityInstructions = this.resolveComposition(capabilityInstructions);
+            resolvedPropset.merge(resolvedCapabilityInstructions);
+        }
+        return resolvedPropset;
+    }
+
+    prepareInstructions(type, objInstructions) {
+
+        let itemPS = Registry.loadVocabItem(type);
+        let itemTypePS = Registry.loadJsonFile(type, itemPS.tree.file);
+
+        // merge all of them
+        let resolvedPS = this.resolveComposition(itemTypePS);
+        itemTypePS.merge(resolvedPS);
+        itemTypePS.merge(objInstructions);
+        return itemTypePS;
     }
 
 
-    async build( regItemKey, objInstructions = null) {
-        this.objInstructions = objInstructions;
-        let itemPS = Registry.loadVocabItem(regItemKey);
-        let itemTypePS = Registry.loadJsonFile(regItemKey, itemPS.tree.file);
-
-        // merge all of them
-        let resolvedPS = this.resolveCapabilities(itemTypePS);
-        itemTypePS.merge(resolvedPS);
-        itemTypePS.merge(objInstructions);
+    async build( type, objInstructions = null) {
+        let instructions = this.prepareInstructions(type, objInstructions);
 
         let result;
         switch (itemPS.tree.granularity) {
             case "aspect":
                 //load the aspect definition file
-                let aspectInstr = Registry.loadJsonFile(regItemKey, itemPS.tree.file);
+                let aspectInstr = Registry.loadJsonFile(type, itemPS.tree.file);
                 //  need something here.
-                await this.processInstructions(null, this.itemTypePS);
+                await this.processInstructions(null, itemTypePS);
                 break;
             case "aggregate":
                 result = new Aggregate();
                 await this.processInstructions(result, this.itemTypePS);
                 break;
             default:
-                throw new Error(`SmartFactory.build: Unknown granularity '${this.itemTypePS.tree.granularity}' for item '${regItemKey}'`);
+                throw new Error(`SmartFactory.build: Unknown granularity '${this.itemTypePS.tree.granularity}' for item '${type}'`);
         }
         return result;
     }
 
+    MakeMinimalIdentityAspect( name, type, qualifiedType = null ) { 
+        return new PropertySet ( { aspects: { Identity: { name: name, type: type, qualifiedType : qualifiedType } } });
+    }
  
-    MakeGodThing( name, type, objinstructions = null )
+    MakeGodThing( name, qualifiedType, objInstructions = null )
     {   
-        let metadata =  Registry.loadVocabItem("God");
-    //    metadata.tree.aspects.Identity.name = name;  
-    //    metadata.tree.aspects.Identity.type = type;
-    //    metadata.rebuildFlat();
-        metadata.merge(objinstructions);
+        let type="God";
+        // make a minimal identity aspect to hold name and type.
+        let combinedLateInstructions =  this.MakeMinimalIdentityAspect (name, type, "Thing.God");
+        if (objInstructions)
+            combinedLateInstructions.merge(objInstructions);
 
-        return this.build(metadata);
+        return this.build(type, combinedLateInstructions);
     }
 }
 console.log("Finished loading SmartFactory");

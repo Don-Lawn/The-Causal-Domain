@@ -1,0 +1,86 @@
+    "God":      {   "kind": "capability",
+                    "language": "json",
+                    "file": "./Metadata/metadata.God.json" 
+
+{
+    "comment": "This file tells how to build a God Thing. All capabilities.",
+    "capabilities": [
+            "Identity",
+            "Node",
+            "Collection",
+            "Member"
+    ]
+}
+
+{
+    "comment": "This file tells how to build an Identity capability. ",
+    "comment2": "All aggregates must have an Identity Aspect",
+    "aspects": {
+        "Identity": {
+            "name": "someThing",
+            "type": "Thing",
+            "cls": "Identity"
+        }
+    }
+}
+
+{
+    "Comment" :  "metadata.Registry.Vocab.json",
+    "Aggregate": {  "kind": "class",
+                    "language": "JavaScript",
+                    "file": "./Metadata/metadata.Aggregate.json",
+                    "className": "Aggregate" ,
+                    "granularity": "Aggregate"
+                },
+    "Space":    {  "kind": "class",
+                    "language": "JavaScript",
+                    "file": "./Metadata/metadata.Space.json",
+                    "className": "Space",
+                    "granularity": "Aggregate"
+                },
+    "Thing":    {   "kind": "type",
+                    "language": "json",
+                    "file": "./Metadata/metadata.Thing.json" 
+                },
+    "Node": {       "kind": "capability",
+                    "language": "JavaScript",
+                    "file": "./Metadata/metadata.capability.Node.json" 
+                },
+    "Vertex": {    "kind": "capability",
+                    "language": "JavaScript",
+                    "file": "./Metadata/metadata.capability.Vertex.json" 
+                },
+    "Relation": {   "kind": "capability",
+                    "language": "json",
+                    "file": "./Metadata/metadata.capability.Relation.json" 
+                },
+    "God":      {   "kind": "capability",
+                    "language": "json",
+                    "file": "./Metadata/metadata.God.json" 
+                },
+    "Identity": {   "kind": "class",
+                    "language": "javascript",
+                    "file": "./Metadata/metadata.capability.Identity.json",
+                    "className": "Identity",
+                    "granularity":"aspect"
+                },
+    "Collection": { "kind":"capability",
+                    "language": "json",
+                    "file": "./Metadata/metadata.capability.Collection.json",
+                    "granularity":"aspect"
+                },
+    "Child":    {   "kind":"class",
+                    "language": "JavaScript",
+                    "file": "./Metadata/metadata.capability.Member.json",
+                    "className": "Child",
+                    "granularity":"aspect"
+                },
+    "query.men":{   "kind":"query",
+                    "language": "JavaScript",
+                    "file": "./Metadata/metadata.query.Man.json"
+                },
+    "Package":  {   "kind":"",
+                    "language": "JavaScript",
+                    "file": "./Metadata/metadata.Package.json"
+                }
+}

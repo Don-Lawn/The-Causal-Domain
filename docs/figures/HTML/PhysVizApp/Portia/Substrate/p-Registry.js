@@ -42,7 +42,7 @@ export class Registry {
 
     static async loadFromFile(itemKey, language,fileName) {
         switch (language) {
-            case "javascript": {
+            case "JavaScript": {
                 const file = new JSModule(fileName);
                 const myText = file.load();
                 const obj = file.makeObject(myText); 

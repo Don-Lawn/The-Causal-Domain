@@ -1,9 +1,10 @@
 {
     "comment": "This file tells how to build a Children capability. ",
+    "metaLevel": "implementation",
     "aspects": {
-        "Children": {
-            "name": "Children",
-            "type": "Collection.Children",
+        "collection": {
+            "name": "CollectionOfObjects",
+            "type": "Collection",
             "cls": "Collection"
         }        
     }

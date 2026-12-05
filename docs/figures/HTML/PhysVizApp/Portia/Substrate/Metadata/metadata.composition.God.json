@@ -1,0 +1,10 @@
+{
+    "comment": "This file tells how to build a God Thing. All capabilities.",
+    "metaLevel": "composition",
+    "capabilities": [
+            "Identity",
+            "Node",
+            "Collection",
+            "Member"
+    ]
+}
