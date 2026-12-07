@@ -1,57 +1,138 @@
 {
-    "Comment" :  "metadata.Registry.Vocab.json",
-    "Aggregate": {  "metaLevel": "semantic",
-                    "language": "JavaScript",
-                    "file": "./Metadata/metadata.implementation.Aggregate.json",
-                    "granularity": "Aggregate"
+    "Comment" :  "file metadata.Registry.Vocab.json",
+    "Aggregate": {  
+                    "semantic":{
+                        "granularity": "Aggregate"
+                    },
+                    "composition": {  },  
+                    "implementation": {
+                        "dehydrated": true,
+                        "language": "JavaScript",
+                        "file": "./Metadata/metadata.implementation.Aggregate.json"
+                    }
                 },
-    "Space":    {  "metaLevel": "semantic",
-                    "language": "JavaScript",
-                    "file": "./Metadata/metadata.implementation.Space.json",
-                    "className": "Space",
-                    "granularity": "Aggregate"
+    "Space":    {   
+                    "semantic": {
+                        "kind": "capability",
+                        "granularity": "Aggregate",
+                        "className": "Space"
+                    },
+                    "composition": {     
+                        "dehydrated": true,                
+                        "language": "json",
+                        "file": "./Metadata/metadata.composition.Space.json"
+                    },
+                    "implementation": {
+                        "dehydrated": true,
+                        "language": "JavaScript",
+                        "file": "./Metadata/metadata.implementation.Space.json"
+                        
+                    }
+                },        
+    "Node":     {   "semantic":{
+                        "kind": "capability",
+                        "granularity": "aspect"
+                    },
+                    "composition": {
+                        "dehydrated": true,
+                        "language": "json",
+                        "file": "./Metadata/metadata.composition.Node.json" 
+                    },                    
+                    "implementation": {
+                        "className": "Node",
+                        "dehydrated": true,
+                        "language": "JavaScript",
+                        "file": "./Metadata/metadata.implementation.Node.json" 
+                    }
                 },
-    "Node": {       "metaLevel": "semantic",
-                    "language": "json",
-                    "file": "./Metadata/metadata.composition.Node.json" 
+    "Vertex":   {   
+                    "semantic" : {
+                        "kind": "capability",
+                        "granularity": "aspect",
+                        "className": "Vertex" 
+                    },  
+                    "composition": {},
+                    "implementation": {
+                        "dehydrated": true,
+                        "language": "JavaScript",
+                        "file": "./Metadata/metadata.implementation.Vertex.json"
+                    }
                 },
-    "Vertex": {    "metaLevel": "semantic",
-                    "language": "JavaScript",
-                    "file": "./Metadata/metadata.implementation.Vertex.json",
-                    "granularity":"aspect" 
+    "Relation": {   "semantic":{
+                        "kind": "capability",
+                        "language": "json",
+                        "file": "./Metadata/metadata.implementation.Relation.json" ,
+                        "granularity":"aspect" 
+                    },
+                    "composition": {},
+                    "implementation": {
+                        "dehydrated": true,
+                        "language": "JavaScript",
+                        "file": "./Metadata/metadata.implementation.Relation.json"
+                    }
                 },
-    "Relation": {   "metaLevel": "semantic",
-                    "kind": "capability",
-                    "language": "json",
-                    "file": "./Metadata/metadata.implementation.Relation.json" ,
-                    "granularity":"aspect" 
+    "God":      { 
+                    "semantic": {
+                        "granularity":"aggregate" 
+                    },
+                    "composition":{
+                        "dehydrated": true,
+                        "language": "json",
+                        "file": "./Metadata/metadata.composition.God.json" 
+                    },
+                    "implementation": {
+                        "dehydrated": true,
+                        "language": "json",
+                        "file": "./Metadata/metadata.implementation.Aggregate.json"                        
+                    }
                 },
-    "God":      {   "metaLevel": "semantic",
-                    "language": "json",
-                    "file": "./Metadata/metadata.composition.God.json" ,
-                    "granularity":"aggregate" 
+    "Identity": {   
+                    "semantic": {
+                        "granularity":"aspect"},
+                    "composition": {},
+                    "implementation": {
+                        "dehydrated": true,
+                        "language": "JavaScript",
+                        "file": "./Metadata/metadata.implementation.Identity.json"
+                    }
                 },
-    "Identity": {   "metaLevel": "semantic",
-                    "language": "JavaScript",
-                    "file": "./Metadata/metadata.implementation.Identity.json",
-                    "granularity":"aspect"
+    "Collection": { 
+                   "semantic": {
+                        "granularity":"aspect"},
+                    "composition": {},
+                    "implementation": {
+                        "dehydrated": true,
+                        "language": "JavaScript",
+                        "file": "./Metadata/metadata.implementation.Collection.json"
+                    }
                 },
-    "Collection": { "metaLevel": "semantic",
-                    "language": "json",
-                    "file": "./Metadata/metadata.implementation.Collection.json",
-                    "granularity":"aspect"
+    "query.men":{   "semantic": {
+                        "kind":"query",
+                        "language": "JavaScript",
+                        "file": "./Metadata/metadata.query.Man.json"
+                    }
                 },
-    "query.men":{   "metaLevel": "semantic",
-                    "kind":"query",
-                    "language": "JavaScript",
-                    "file": "./Metadata/metadata.query.Man.json"
+    "Package":  {   
+                    "semantic": {
+                        "granularity":"container"
+                    },
+                    "composition": {
+                    },
+                    "implementation": {
+                        "dehydrated": true,
+                        "language": "JavaScript",
+                        "file": "./Metadata/metadata.Package.json"
+                    }
                 },
-    "Package":  {   "metaLevel": "semantic",
-                    "language": "JavaScript",
-                    "file": "./Metadata/metadata.Package.json"
-                },
-    "Member":   {   "metaLevel": "implementation",
-                    "language": "JavaScript",
-                    "file": "./Metadata/metadata.implementation.Member.json"
+    "Member":   {   
+                     "semantic": {
+                        "granularity":"aggregate"
+                    },
+                    "composition": {},
+                    "implementation": {
+                        "dehydrated": true,
+                        "language": "JavaScript",
+                        "file": "./Metadata/metadata.implementation.Member.json"
+                    }
                 }
-}
+            }

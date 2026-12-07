@@ -5,7 +5,7 @@
         "Aggregate": {
             "name": "multiAspectObject",
             "type": "Thing",
-            "cls": "Collection"
+            "cls": "Aggregate"
         }        
     }
 }

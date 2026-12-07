@@ -2,7 +2,7 @@
 console.log("Loading Registry");
 
 
-import { AssertNotNull } from "./p-assertions.js";
+import { Assert, AssertNotNull } from "./p-assertions.js";
 import { JsonFile } from "./p-FileJson.js";
 import { PropertySet } from "./p-propertySet.js";
 import { JSModule } from "./p-JSModule.js";
@@ -68,8 +68,40 @@ export class Registry {
         return ps;
     }
 
-
-
+    static resolveFile(ps,language, fileName) {  
+        AssertNotNull(language, `Registry.resolveFile: language is null for item '${ps.tree.key}'`);
+        AssertNotNull(fileName, `Registry.resolveFile: fileName is null for item '${ps.tree.key}'`); 
+        let ps2= new PropertySet();        
+        if (language === "json") {    // json is parsed as more metadata, and merged into the existing ps
+            ps2=Registry.loadJsonFile(ps.tree.key, fileName);
+            ps.rebuildFlat();
+            ps2.rebuildFlat();
+            ps.merge(ps2);
+            return ps;
+        } else if (language === "JavaScript") {  // javascript is loaded and an object made from it.
+            AssertNotNull(fileName, `Registry.resolveFile: fileName is null for item '${ps.tree.key}'`);
+            const file = new JSModule(fileName);
+            const myText = file.load();
+            return obj;
+        }   
+    }
+       
+    static resolveVocab(ps) {
+        if (ps.tree.semantic.dehydrated === true ){
+            Registry.resolveFile(ps, ps.tree.semantic.language, ps.tree.semantic.file);
+            ps.tree.semantic.dehydrated = false;
+        }
+        if (ps.tree.composition.dehydrated === true) {
+            Registry.resolveFile(ps, ps.tree.composition.language, ps.tree.composition.file);
+            ps.tree.composition.dehydrated = false;
+        }
+        if (ps.tree.implementation.dehydrated === true) { 
+            Registry.resolveFile(ps,  ps.tree.implementation.language, ps.tree.implementation.file);
+            ps.tree.implementation.dehydrated = false;
+        }
+        ps.rebuildFlat();            
+    }
+            
 }
 
 console.log("Finished loading Registry");

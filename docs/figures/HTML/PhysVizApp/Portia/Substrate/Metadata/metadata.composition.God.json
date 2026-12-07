@@ -1,10 +1,15 @@
 {
     "comment": "This file tells how to build a God Thing. All capabilities.",
-    "metaLevel": "composition",
-    "capabilities": [
+    "semantic": {
+        "kind": "capability",
+        "granularity": "aggregate"
+    },
+    "composition": {
+        "capabilities": [
             "Identity",
             "Node",
             "Collection",
             "Member"
-    ]
+        ]
+    }
 }

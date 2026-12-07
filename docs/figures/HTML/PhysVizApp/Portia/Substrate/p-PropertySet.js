@@ -7,7 +7,7 @@ export class PropertySet {
 
     constructor(data = {}) {
 
-        this.tree = {};
+        this.setTree ( {});
         this.flat = {};
         let myData
         if (data instanceof PropertySet) 
@@ -21,8 +21,8 @@ export class PropertySet {
             this.rebuildTree();
         }
         else {
-            this.tree = structuredClone(myData);
-            this.rebuildFlat();
+            this.setTree(myData);
+//            this.rebuildFlat();
         }
     }
 
@@ -38,7 +38,7 @@ export class PropertySet {
 
     rebuildTree() {
 
-        this.tree = PropertySet.denormalize(this.flat);
+        this.setTree(PropertySet.denormalize(this.flat));
     }
 
     merge(other) {
@@ -117,6 +117,10 @@ export class PropertySet {
         const fh = new JsonFile(data.tree.file);
         const otherPs = new PropertySet(JSON.parse(fs.readFileSync(fh.filePath, "utf-8")));
         this.merge(otherPs);
+    }
+    setTree(data) {
+        this.tree = structuredClone(data);
+        this.rebuildFlat();
     }
     
 }
