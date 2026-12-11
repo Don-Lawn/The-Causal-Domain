@@ -1,5 +1,6 @@
 // ps-SmartFactory.js
 console.log("Loading SmartFactory");
+
 import { JsonFile } from "./p-FileJson.js";
 import { Aggregate } from "./p-Aggregate.js";
 import { Registry } from "./p-Registry.js";
@@ -16,10 +17,12 @@ export class SmartFactory {
     async processInstructions(aggr, instructionsPs) {
         if (! instructionsPs)
             return;
-        if (!instructionsPs.tree.aspects)
+        if (!instructionsPs.tree.implementation.aspects)
             return;
 
-        for (const [aspect, {cls, type, name, part}] of Object.entries(instructionsPs.tree.aspects)) {
+        //first we should process all composition to aspects.
+
+        for (const [aspect, {cls, type, name, part}] of Object.entries(instructionsPs.tree.implementation.aspects)) {
             if (part)
                 if (aggr) 
                     aggr.addAspect (aspect, part);
@@ -42,7 +45,7 @@ export class SmartFactory {
         for (const capabilityName of ps.tree.capabilities) {
             console.log(capabilityName);
             // load the more concrete version of the capability, and merge it into the resolvedPropSet
-            let capabilityInstructions = Registry.loadVocabItemContents(capabilityName);
+            let capabilityInstructions = Registry.expandVocabItem(capabilityName);
             let resolvedCapabilityInstructions = this.resolveComposition(capabilityInstructions);
             resolvedPropset.merge(resolvedCapabilityInstructions);
         }
@@ -50,7 +53,7 @@ export class SmartFactory {
     }
 
     prepareInstructions(type, objInstructions) {
-        let itemPS = Registry.loadVocabItem(type);
+        let itemPS = Registry.lookupVocabItem(type);
         AssertNotNull(itemPS, `SmartFactory.prepareInstructions: Could not load item '${type}' from registry`);
         let tempPS = itemPS
 
@@ -68,22 +71,29 @@ export class SmartFactory {
 
 
     async build( type, objInstructions = null) {
-        let instructions = this.prepareInstructions(type, objInstructions);
+//        let instructions = this.prepareInstructions(type, objInstructions);
+
+        let ps = Registry.lookupVocabItem(type);
+        ps = Registry.resolveVocab(ps);
 
         let result;
-        switch (instructions.tree.granularity) {
+        switch (ps.tree.semantic.granularity) {
             case "aspect":
+                console.log (`pretending to process aspect '${type}' `);
+
+                /*
                 //load the aspect definition file
-                let aspectInstr = Registry.loadJsonFile(type, instructions.tree.file);
+                let aspectInstr = Registry.loadJsonFile(type, ps.tree.file);
                 //  need something here.
-                await this.processInstructions(null, instructions); 
+                await this.processInstructions(null, ps); 
+                */
                 break;
             case "aggregate":
-                result = new Aggregate();
-                await this.processInstructions(result, instructions);
+                result = await Registry.loadFromJavaScript(type, ps.tree.implementation.file, ps.tree.implementation.cls);
+                //this.processInstructions(result, ps);
                 break;
             default:
-                throw new Error(`SmartFactory.build: Unknown granularity '${instructions.tree.granularity}' for item '${type}'`);
+                throw new Error(`SmartFactory.build: Unknown granularity '${ps.tree.semantic.granularity}' for item '${type}'`);
         }
         return result;
     }

@@ -1,12 +1,13 @@
 {
     "comment": "This file tells how to build an Identity capability. ",
     "comment2": "All aggregates must have an Identity Aspect",
-    "metaLevel": "implementation",
-    "aspects": {
-        "Identity": {
-            "name": "someThing",
-            "type": "Thing",
-            "cls": "Identity"
+    "implementation": {
+        "aspects": {
+            "Identity": {
+                "name": "someThing",
+                "type": "Thing",
+                "cls": "Identity"
+            }
         }
     }
 }

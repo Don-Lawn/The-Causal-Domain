@@ -5,8 +5,7 @@ import { SmartFactory } from "./p-SmartFactory.js";
 
 await Registry.initialise();
 
-let ps = Registry.loadVocabItem("God");
-ps = Registry.resolveVocab(ps);
+let ps = Registry.ResolveMetadata("God");
 
 
 let sfThing = new SmartFactory();

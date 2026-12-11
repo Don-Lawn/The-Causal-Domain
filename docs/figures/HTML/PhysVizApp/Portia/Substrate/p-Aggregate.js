@@ -33,7 +33,7 @@ export class Aggregate   // not really the whole aggregate - just the part that 
 
 
     async addNewAspect(role, cls, objInstructions) {
-        const module = Registry.loadVocabItemContents(cls);
+        const module = Registry.expandVocabItem(cls);
         AssertNotNull (module, 'Aggregate.addNewPart', `Class '${cls}' not found in metadata.roles for aggregate type '${cls}'`);
 
         const obj = module.createObject(objInstructions);

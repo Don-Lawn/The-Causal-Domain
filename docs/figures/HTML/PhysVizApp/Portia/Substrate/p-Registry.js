@@ -25,38 +25,71 @@ export class Registry {
     }
 
 
-    static  loadVocabItem(itemKey){
-        let item = Registry.vocab.tree[itemKey];
-        AssertNotNull(item, `Registry.loadVocabItem - No item found for key: ${itemKey}
+    static  _resolveSemanticName(name){
+        let item = Registry.vocab.tree[name];
+        AssertNotNull(item, `Registry._resolveSemanticName - No item found for key: ${name}
             in file "./Metadata/metadata.registry.vocab.json"`);
-        const result = new PropertySet(item);        
+        const result = new PropertySet(item); 
+        result.tree.semantic.name = name;
+        result.tree.name = name;
         return result;
     }
 
-    static  loadVocabItemContents(itemKey){
-        let item = Registry.loadVocabItem(itemKey);
-        Registry.loadFromFile(itemKey, item.tree.language, item.tree.file);
+    static  _resolveMetadata(name){
+        let item = Registry._resolveSemanticName(name);
+        Registry.loadJsonFile(name, item.tree.language, item.tree.file);
         return item;
     }
 
+    static  _expandFileReferences(ps, sectionName){
+        if (ps.tree[sectionName].dehydrated === true ){
+            Registry.resolveFile(ps, ps.tree[sectionName].language, ps.tree[sectionName].file);
+            ps.tree[sectionName].dehydrated = false;
+        }
+    }
 
-    static async loadFromFile(itemKey, language,fileName) {
-        switch (language) {
-            case "JavaScript": {
-                const file = new JSModule(fileName);
-                const myText = file.load();
-                const obj = file.makeObject(myText); 
-                Registry.vocabItems.addIndexEntry(itemKey, obj);
-                break;
-            }
-            case "json": {
-                return Registry.loadJsonFile(itemKey, fileName);
-
-                }
-            default: {
-                throw new Error(`Unsupported language in Registry.load: ${language}`);
+    static _resolveCapabilityComposition (ps) {
+        if (ps.tree.composition && ps.tree.composition.capabilities) {
+            for (const capabilityName of ps.tree.composition.capabilities) {
+                console.log( ` resolving capability ${capabilityName}`);
+                let ps2 = Registry.ResolveMetadata(capabilityName);
+                ps.merge(ps2);
             }
         }
+    }
+
+        static _rehydrateSection(ps, sectionName) {
+        if (ps.tree[sectionName].dehydrated === true) {
+            Registry.resolveFile(ps, ps.tree[sectionName].language, ps.tree[sectionName].file);
+            ps.tree[sectionName].dehydrated = false;
+        }
+    }
+       
+    static _rehydrateAll(ps) {
+        Registry._rehydrateSection (ps, "semantic");
+        Registry._rehydrateSection (ps, "composition");
+        Registry._rehydrateSection (ps, "implementation");
+   
+        ps.rebuildFlat();     
+        return ps;       
+    }
+
+    static ResolveMetadata (name) {   
+        let ps = Registry._resolveSemanticName(name);
+        console.log(`after this._resolveSemanticName ps=`, ps);
+        Registry._rehydrateAll(ps);
+        console.log(`after this.rehydrateAll ps=`, ps);
+        Registry._resolveCapabilityComposition(ps);
+        console.log(`after this._resolveCapabilityComposition ps=`, ps);
+        return ps;
+    }
+
+    static async loadFromJavaScript(itemKey, fileName, className) {
+        const file = new JSModule(fileName, className);
+        const myText = await file.load();
+        const obj = file.createObject();   // need to pass in obj?Instructions to here, or apply them later.
+        Registry.vocabItems.addIndexEntry(itemKey, obj);
+        return obj
     }
 
     static loadJsonFile(itemKey, fileName) {   
@@ -68,7 +101,7 @@ export class Registry {
         return ps;
     }
 
-    static resolveFile(ps,language, fileName) {  
+    static async resolveFile(ps,language, fileName) {
         AssertNotNull(language, `Registry.resolveFile: language is null for item '${ps.tree.key}'`);
         AssertNotNull(fileName, `Registry.resolveFile: fileName is null for item '${ps.tree.key}'`); 
         let ps2= new PropertySet();        
@@ -81,26 +114,13 @@ export class Registry {
         } else if (language === "JavaScript") {  // javascript is loaded and an object made from it.
             AssertNotNull(fileName, `Registry.resolveFile: fileName is null for item '${ps.tree.key}'`);
             const file = new JSModule(fileName);
-            const myText = file.load();
+            const myText = await file.load();
+            const obj = file.MakeObject(myText);
             return obj;
         }   
     }
-       
-    static resolveVocab(ps) {
-        if (ps.tree.semantic.dehydrated === true ){
-            Registry.resolveFile(ps, ps.tree.semantic.language, ps.tree.semantic.file);
-            ps.tree.semantic.dehydrated = false;
-        }
-        if (ps.tree.composition.dehydrated === true) {
-            Registry.resolveFile(ps, ps.tree.composition.language, ps.tree.composition.file);
-            ps.tree.composition.dehydrated = false;
-        }
-        if (ps.tree.implementation.dehydrated === true) { 
-            Registry.resolveFile(ps,  ps.tree.implementation.language, ps.tree.implementation.file);
-            ps.tree.implementation.dehydrated = false;
-        }
-        ps.rebuildFlat();            
-    }
+
+
             
 }
 

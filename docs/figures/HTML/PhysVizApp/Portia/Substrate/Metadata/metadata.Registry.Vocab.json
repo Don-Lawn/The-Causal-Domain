@@ -71,7 +71,7 @@
                         "file": "./Metadata/metadata.implementation.Relation.json"
                     }
                 },
-    "God":      { 
+    "God":      {   
                     "semantic": {
                         "granularity":"aggregate" 
                     },
@@ -92,11 +92,11 @@
                     "composition": {},
                     "implementation": {
                         "dehydrated": true,
-                        "language": "JavaScript",
+                        "language": "json",
                         "file": "./Metadata/metadata.implementation.Identity.json"
                     }
                 },
-    "Collection": { 
+    "Collection": {
                    "semantic": {
                         "granularity":"aspect"},
                     "composition": {},

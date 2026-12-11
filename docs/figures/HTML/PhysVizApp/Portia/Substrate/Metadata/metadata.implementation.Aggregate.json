@@ -1,11 +1,12 @@
 {
     "comment": "This file tells how to build a Children capability. ",
     "metaLevel": "implementation",
-    "aspects": {
-        "Aggregate": {
-            "name": "multiAspectObject",
-            "type": "Thing",
-            "cls": "Aggregate"
-        }        
+    "implementation": {
+        "name": "Aggregate",
+        "type": "Thing",
+        "cls": "Aggregate",
+        "granularity": "aggregate",
+        "file": "p-Aggregate.js",
+        "language": "JavaScript"
     }
 }
