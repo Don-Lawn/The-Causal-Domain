@@ -6,7 +6,8 @@
             "Identity": {
                 "name": "someThing",
                 "type": "Thing",
-                "cls": "Identity"
+                "cls": "Identity",
+                "instantiation": "transient"
             }
         }
     }

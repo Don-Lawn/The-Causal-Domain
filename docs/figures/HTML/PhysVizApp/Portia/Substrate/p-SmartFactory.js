@@ -2,6 +2,7 @@
 console.log("Loading SmartFactory");
 
 import { JsonFile } from "./p-FileJson.js";
+import { JSModule } from "./p-JSModule.js";
 import { Aggregate } from "./p-Aggregate.js";
 import { Registry } from "./p-Registry.js";
 import { AssertNotNull } from "./p-assertions.js";
@@ -10,8 +11,7 @@ import { normalize } from "path";
 import { Assert } from "assert";
 
 export class SmartFactory {
-     constructor() {
-         Registry.initialise();
+    constructor() {
     }
 
     async processInstructions(aggr, instructionsPs) {
@@ -69,32 +69,48 @@ export class SmartFactory {
         return tempPS;
     }
 
-
-    async build( type, objInstructions = null) {
+    // create froma cls/file/language
+    async createObjectFromSource(cls, file, language, objInstructions) {   
+        switch (language) {
+            case "JavaScript":
+                AssertNotNull(file, `SmartFactory.createObjectFromSource: file is null for cls '${cls}'`);
+                const fileObj = new JSModule(file, cls);
+                const myCode = await fileObj.load();
+                const obj = fileObj.createObject(myCode);
+                return obj;
+            default:
+                AssertNotImplemented(`SmartFactory.createObjectFromSource: Unknown language '${language}' for cls '${cls}'`);
+        }
+        // other languages here
+ 
+        
+    }
+    async getThing( type, objInstructions = null) {
 //        let instructions = this.prepareInstructions(type, objInstructions);
 
-        let ps = Registry.lookupVocabItem(type);
-        ps = Registry.resolveVocab(ps);
+        if (! this.reg) {
+            this.reg = new Registry();
+            this.reg.initialise();
+        }       
 
-        let result;
-        switch (ps.tree.semantic.granularity) {
-            case "aspect":
-                console.log (`pretending to process aspect '${type}' `);
+        let ps = this.reg.ResolveMetadata(type);
 
-                /*
-                //load the aspect definition file
-                let aspectInstr = Registry.loadJsonFile(type, ps.tree.file);
-                //  need something here.
-                await this.processInstructions(null, ps); 
-                */
-                break;
-            case "aggregate":
-                result = await Registry.loadFromJavaScript(type, ps.tree.implementation.file, ps.tree.implementation.cls);
-                //this.processInstructions(result, ps);
-                break;
-            default:
-                throw new Error(`SmartFactory.build: Unknown granularity '${ps.tree.semantic.granularity}' for item '${type}'`);
+        let result ;
+
+        // make the base object first, so that we can add aspects to it.
+        AssertNotNull (ps.tree.implementation.baseObject, `SmartFactory.build: No baseObject specified for item '${type}'`);
+        result = await this.createObjectFromSource(
+            ps.tree.implementation.baseObject.cls, 
+            ps.tree.implementation.baseObject.file, 
+            ps.tree.implementation.baseObject.language, 
+            objInstructions);
+
+        // process each aspect in the implementation, and add it to the base object.
+        for (const [aspect, {cls, file, language}] of Object.entries(ps.tree.implementation.aspects)) {
+            let aspectObj = await this.createObjectFromSource(cls, file, language, objInstructions);
+            result.addAspect(aspect, aspectObj);
         }
+
         return result;
     }
 
@@ -110,7 +126,7 @@ export class SmartFactory {
         if (objInstructions)
             combinedLateInstructions.merge(objInstructions);
 
-        return this.build(type, combinedLateInstructions);
+        return this.getThing(type, combinedLateInstructions);
     }
 }
 console.log("Finished loading SmartFactory");

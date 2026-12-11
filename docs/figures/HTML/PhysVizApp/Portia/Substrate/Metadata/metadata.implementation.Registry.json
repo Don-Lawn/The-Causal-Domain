@@ -1,0 +1,12 @@
+{
+    "comment": "This file tells how to build a Registry capability. ",
+    "implementation": {
+        "instantiation": "singleton",
+        "name": "Registry",
+        "type": "Thing",
+        "cls": "Registry",
+        "granularity": "aspect",
+        "file": "p-Registry.js",
+        "language": "JavaScript"
+    }
+}

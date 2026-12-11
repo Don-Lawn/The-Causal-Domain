@@ -134,5 +134,32 @@
                         "language": "JavaScript",
                         "file": "./Metadata/metadata.implementation.Member.json"
                     }
+                },
+    "Registry":   {   
+                     "semantic": {
+                        "granularity":"aggregate"
+                    },
+                    "composition": { },
+                    "implementation": {
+                        "baseObject":{
+                            "cls": "Aggregate",
+                            "file":"p-Aggregate.js",
+                            "language":"JavaScript"                            
+                        },
+                        "aspects": {
+                            "Identity": {
+                                "instantiation": "transient",
+                                "cls": "Identity",
+                                "file":"p-Identity.js",
+                                "language":"JavaScript"
+                            },
+                            "RegistryAspect": {
+                                "instantiation": "transient",
+                                "cls":"Registry",
+                                "file":"p-Registry.js",
+                                "language":"JavaScript"
+                            }
+                        }
+                    }
                 }
             }

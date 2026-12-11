@@ -1,5 +1,6 @@
 // p-BaseAspect.js
 console.log("Loading BaseAspect");
+import { SmartPtr } from "./p-SmartPtr.js";
 
 export class BaseAspect {
     constructor(cls, metadata) {
