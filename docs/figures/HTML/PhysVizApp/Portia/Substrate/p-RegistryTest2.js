@@ -5,8 +5,8 @@ import { SmartFactory } from "./p-SmartFactory.js";
 
 
 let sfThing = new SmartFactory();
-let reg = await sfThing.getThing("Registry", null);
-let colin = await sfThing.getThing("God", null);
-console.log("reg", reg);
+//let reg = await SmartFactory.getThing("Registry", null);
+let colin = await SmartFactory.getThing("God", null);
+//console.log("reg", reg);
 console.log("colin", colin);
 console.log("Finished LoadingRegistryTest2");

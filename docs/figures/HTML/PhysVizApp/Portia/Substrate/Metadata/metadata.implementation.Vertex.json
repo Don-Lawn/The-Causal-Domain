@@ -1,12 +1,15 @@
 {
-    "comment": "This file tells how to build a Node capability. ",
-    "comment2": "in a Graph,  a Node is something that is pointed to by an Arc, from a Relation",
-    "metaLevel": "implementation",
-    "aspects": {
-        "Vertex": {
-            "name": "IncomingArcs",
-            "type": "Collection.Children",
-            "cls": "Collection"
-        }        
+    "comment": "This file tells how to build a Vertex capability. ",
+    "comment2": "in a Graph, a Vertex is something that is pointed to by an Arc, from a Relation",
+    "implementation": {
+        "aspects": {
+            "Vertex": {
+                "name": "IncomingArcs",
+                "type": "Collection.Children",
+                "cls": "Collection",
+                "file": "p-Vertex.js",
+                "language": "JavaScript"
+            }        
+        }
     }
 }

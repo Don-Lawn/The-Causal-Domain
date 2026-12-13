@@ -1,12 +1,15 @@
 {
     "comment": "This file tells how to build a ChMember of a collection capabilityild capability. ",
     "comment2": "in a Graph, a Child is something that points to vertexes via Arcs",
-    "metaLevel": "implementation",
-    "aspects": {
-        "Member": {
-            "name": "Member",
-            "type": "Thing.Member",
-            "cls": "Member"
-        }        
+    "implementation": {
+        "aspects": {
+            "Member": {
+                "name": "Member",
+                "type": "Thing.Member",
+                "cls": "Member",
+                "file": "./Metadata/metadata.implementation.Member.js",
+                "language": "JavaScript"
+            }        
+        }
     }
 }

@@ -9,9 +9,44 @@ import { AssertNotNull } from "./p-assertions.js";
 import { PropertySet } from "./p-propertySet.js";
 import { normalize } from "path";
 import { Assert } from "assert";
+import { Index } from "./p-Index.js";
+import { AssertNotImplemented } from "./p-assertions.js";
 
 export class SmartFactory {
-    constructor() {
+    static singleton = null;  
+       
+    constructor() {        
+        this.singletons = new Index();   
+        this.reg = null
+    }
+
+    static getMe( ) {
+        if (! this.singleton) {
+            let sf = new SmartFactory();
+            sf.initialise();
+            SmartFactory.singleton = sf;
+        }
+        return SmartFactory.singleton;
+    }
+
+    initialise () {
+        if (! this.reg) 
+            this.reg = Registry.getMe();
+    }
+
+    static getRegistry() {
+        let sf = SmartFactory.getMe();
+        sf.reg = Registry.getMe();
+        return sf.reg;
+    }
+    
+    _registerSingleton (name, obj) {
+            this.singletons.addIndexEntry(name, obj);
+    }  
+    getSingleton (name) {
+        if (this.singletons) {
+            return this.singletons.getIndexEntry(name);
+        }
     }
 
     async processInstructions(aggr, instructionsPs) {
@@ -69,37 +104,35 @@ export class SmartFactory {
         return tempPS;
     }
 
-    // create froma cls/file/language
-    async createObjectFromSource(cls, file, language, objInstructions) {   
+    // create from a cls/file/language
+    async _createObjectFromSource(cls, file, language, objInstructions) {   
         switch (language) {
             case "JavaScript":
-                AssertNotNull(file, `SmartFactory.createObjectFromSource: file is null for cls '${cls}'`);
+                AssertNotNull(file, `SmartFactory._createObjectFromSource: file is null for cls '${cls}'`);
                 const fileObj = new JSModule(file, cls);
                 const myCode = await fileObj.load();
                 const obj = fileObj.createObject(myCode);
                 return obj;
             default:
-                AssertNotImplemented(`SmartFactory.createObjectFromSource: Unknown language '${language}' for cls '${cls}'`);
+                AssertNotImplemented(`SmartFactory._createObjectFromSource: Unknown language '${language}' for cls '${cls}'`);
         }
         // other languages here
  
         
     }
-    async getThing( type, objInstructions = null) {
+    static async getThing( type, objInstructions = null) {
 //        let instructions = this.prepareInstructions(type, objInstructions);
 
-        if (! this.reg) {
-            this.reg = new Registry();
-            this.reg.initialise();
-        }       
+        let sf = SmartFactory.getMe();        // this will force creation of smartFactory singleton.
+        sf.reg =  Registry.getMe();
 
-        let ps = this.reg.ResolveMetadata(type);
+        let ps = sf.reg.ResolveMetadata(type);
 
         let result ;
 
         // make the base object first, so that we can add aspects to it.
         AssertNotNull (ps.tree.implementation.baseObject, `SmartFactory.build: No baseObject specified for item '${type}'`);
-        result = await this.createObjectFromSource(
+        result = await sf._createObjectFromSource(
             ps.tree.implementation.baseObject.cls, 
             ps.tree.implementation.baseObject.file, 
             ps.tree.implementation.baseObject.language, 
@@ -107,9 +140,15 @@ export class SmartFactory {
 
         // process each aspect in the implementation, and add it to the base object.
         for (const [aspect, {cls, file, language}] of Object.entries(ps.tree.implementation.aspects)) {
-            let aspectObj = await this.createObjectFromSource(cls, file, language, objInstructions);
+            let aspectObj = await sf._createObjectFromSource(cls, file, language, objInstructions);
             result.addAspect(aspect, aspectObj);
         }
+
+        if (type ==="Registry" )
+            sf.reg = result;   // override the temporary registry with the real one.
+
+        if (ps.tree.implementation.instantiation === "singleton") 
+            sf._registerSingleton(type, result);
 
         return result;
     }

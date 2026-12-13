@@ -7,7 +7,8 @@
                 "name": "someThing",
                 "type": "Thing",
                 "cls": "Identity",
-                "instantiation": "transient"
+                "language": "JavaScript",
+                "file":"p-Identity.js"
             }
         }
     }

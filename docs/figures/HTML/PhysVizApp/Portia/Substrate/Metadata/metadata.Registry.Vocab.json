@@ -7,7 +7,7 @@
                     "composition": {  },  
                     "implementation": {
                         "dehydrated": true,
-                        "language": "JavaScript",
+                        "language": "json",
                         "file": "./Metadata/metadata.implementation.Aggregate.json"
                     }
                 },
@@ -24,7 +24,7 @@
                     },
                     "implementation": {
                         "dehydrated": true,
-                        "language": "JavaScript",
+                        "language": "json",
                         "file": "./Metadata/metadata.implementation.Space.json"
                         
                     }
@@ -38,12 +38,7 @@
                         "language": "json",
                         "file": "./Metadata/metadata.composition.Node.json" 
                     },                    
-                    "implementation": {
-                        "className": "Node",
-                        "dehydrated": true,
-                        "language": "JavaScript",
-                        "file": "./Metadata/metadata.implementation.Node.json" 
-                    }
+                    "implementation": {}
                 },
     "Vertex":   {   
                     "semantic" : {
@@ -54,7 +49,7 @@
                     "composition": {},
                     "implementation": {
                         "dehydrated": true,
-                        "language": "JavaScript",
+                        "language": "json",
                         "file": "./Metadata/metadata.implementation.Vertex.json"
                     }
                 },
@@ -67,7 +62,7 @@
                     "composition": {},
                     "implementation": {
                         "dehydrated": true,
-                        "language": "JavaScript",
+                        "language": "json",
                         "file": "./Metadata/metadata.implementation.Relation.json"
                     }
                 },
@@ -81,9 +76,12 @@
                         "file": "./Metadata/metadata.composition.God.json" 
                     },
                     "implementation": {
-                        "dehydrated": true,
-                        "language": "json",
-                        "file": "./Metadata/metadata.implementation.Aggregate.json"                        
+                        "instantiation":"transient",
+                        "baseObject":{
+                            "cls": "Aggregate",
+                            "file":"p-Aggregate.js",
+                            "language":"JavaScript"
+                        }                   
                     }
                 },
     "Identity": {   
@@ -102,13 +100,13 @@
                     "composition": {},
                     "implementation": {
                         "dehydrated": true,
-                        "language": "JavaScript",
+                        "language": "json",
                         "file": "./Metadata/metadata.implementation.Collection.json"
                     }
                 },
     "query.men":{   "semantic": {
                         "kind":"query",
-                        "language": "JavaScript",
+                        "language": "json",
                         "file": "./Metadata/metadata.query.Man.json"
                     }
                 },
@@ -120,18 +118,18 @@
                     },
                     "implementation": {
                         "dehydrated": true,
-                        "language": "JavaScript",
+                        "language": "json",
                         "file": "./Metadata/metadata.Package.json"
                     }
                 },
     "Member":   {   
-                     "semantic": {
-                        "granularity":"aggregate"
+                    "semantic": {
+                        "granularity":"aspect"
                     },
                     "composition": {},
                     "implementation": {
                         "dehydrated": true,
-                        "language": "JavaScript",
+                        "language": "json",
                         "file": "./Metadata/metadata.implementation.Member.json"
                     }
                 },
@@ -141,23 +139,24 @@
                     },
                     "composition": { },
                     "implementation": {
+                        "instantiation":"singleton",
                         "baseObject":{
                             "cls": "Aggregate",
                             "file":"p-Aggregate.js",
-                            "language":"JavaScript"                            
+                            "language":"JavaScript"
                         },
                         "aspects": {
                             "Identity": {
                                 "instantiation": "transient",
                                 "cls": "Identity",
                                 "file":"p-Identity.js",
-                                "language":"JavaScript"
+                                "language":"json"
                             },
                             "RegistryAspect": {
                                 "instantiation": "transient",
                                 "cls":"Registry",
                                 "file":"p-Registry.js",
-                                "language":"JavaScript"
+                                "language":"json"
                             }
                         }
                     }

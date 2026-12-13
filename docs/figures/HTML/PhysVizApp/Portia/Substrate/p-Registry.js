@@ -2,7 +2,7 @@
 console.log("Loading Registry");
 
 
-import { Assert, AssertNotNull } from "./p-assertions.js";
+import { Assert, AssertNotNull, AssertNotImplemented } from "./p-assertions.js";
 import { JsonFile } from "./p-FileJson.js";
 import { PropertySet } from "./p-propertySet.js";
 import { JSModule } from "./p-JSModule.js";
@@ -11,9 +11,20 @@ import { BaseAspect } from "./p-BaseAspect.js";
 
 
 export class Registry extends BaseAspect {
+    static singleton = null;
+
     constructor() {
         super("Registry", null);
         this.debugPS ??=[]; // for debugging, keep track of all the property sets that have been resolved, so we can see what has been loaded.
+    }
+    
+    static getMe() {
+        if (! this.singleton) {
+            let reg = new Registry();
+            reg.initialise();
+            Registry.singleton = reg;
+        }
+        return Registry.singleton;
     }
 
     initialise() {
@@ -26,6 +37,7 @@ export class Registry extends BaseAspect {
         this.vocab = new PropertySet(this.vocabRaw);
         this.initialised = true;
     }
+
 
 
       _resolveSemanticName(name){
@@ -48,6 +60,7 @@ export class Registry extends BaseAspect {
         if (ps.tree[sectionName].dehydrated === true ){
             this.resolveFile(ps, ps.tree[sectionName].language, ps.tree[sectionName].file);
             ps.tree[sectionName].dehydrated = false;
+            ps.rebuildFlat();
         }
     }
 
@@ -62,9 +75,14 @@ export class Registry extends BaseAspect {
     }
 
     _rehydrateSection(ps, sectionName) {
-        if (ps.tree[sectionName].dehydrated === true) {
-            this.resolveFile(ps, ps.tree[sectionName].language, ps.tree[sectionName].file);
-            ps.tree[sectionName].dehydrated = false;
+        let section = ps.tree[sectionName];
+        if (section) {
+            console.log('=====> section ',sectionName,section);
+            if (section.dehydrated === true) {
+                ps=this.resolveFile(ps, section.language, section.file);
+                ps.tree[sectionName].dehydrated = false;
+                ps.rebuildFlat();
+            }
         }
     }
        
@@ -73,7 +91,7 @@ export class Registry extends BaseAspect {
         this._rehydrateSection (ps, "composition");
         this._rehydrateSection (ps, "implementation");
    
-        ps.rebuildFlat();     
+        //ps.rebuildFlat();     
         return ps;       
     }
 
@@ -81,7 +99,7 @@ export class Registry extends BaseAspect {
         let ps = this._resolveSemanticName(name);
         // debugging aid - keep track of all the property sets that have been resolved, so we can see what has been loaded.
         ps.debugId = this.debugPS.length;
-        this.debugPS.push(ps);
+        this.debugPS.push(structuredClone(ps));
         //
         console.log(`after this._resolveSemanticName ps=`, ps);
         this._rehydrateAll(ps);
@@ -108,27 +126,20 @@ export class Registry extends BaseAspect {
         return ps;
     }
 
-     async resolveFile(ps,language, fileName) {
+    resolveFile(ps,language, fileName) {
         AssertNotNull(language, `this.resolveFile: language is null for item '${ps.tree.key}'`);
         AssertNotNull(fileName, `this.resolveFile: fileName is null for item '${ps.tree.key}'`); 
         let ps2= new PropertySet();        
         if (language === "json") {    // json is parsed as more metadata, and merged into the existing ps
             ps2=this.loadJsonFile(ps.tree.key, fileName);
-            ps.rebuildFlat();
-            ps2.rebuildFlat();
+            //ps.rebuildFlat();
+            //ps2.rebuildFlat();
             ps.merge(ps2);
             return ps;
         } else if (language === "JavaScript") {  // javascript is loaded and an object made from it.
-            AssertNotNull(fileName, `this.resolveFile: fileName is null for item '${ps.tree.key}'`);
-            const file = new JSModule(fileName);
-            const myText = await file.load();
-            const obj = file.MakeObject(myText);
-            return obj;
+            AssertNotImplemented(fileName, `this.resolveFile: language "JavaScript" is not supported for item '${fileName}'`);
         }   
-    }
-
-
-            
+    }           
 }
 
 console.log("Finished loading Registry");
