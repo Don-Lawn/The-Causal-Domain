@@ -68,3 +68,4 @@ export class SmartPtr {
     }
 }
 export { SmartPtr as Arc };
+console.log("Finished Loading SmartPtr");

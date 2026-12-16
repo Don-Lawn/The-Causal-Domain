@@ -8,7 +8,7 @@ import { AssertNotImplemented, AssertNotNull } from "./p-assertions.js";
 import { SmartPtr } from "./p-SmartPtr.js";
 import { ListNav, CollectionIterator, IterateByRole } from "./p-BaseIterator.js";
 import { Registry } from "./p-Registry.js";
-import { Relation } from "./p-Relation.js";
+import { Relation } from "./p-Relation.deprecated.js";
 
 export class Collection extends BaseAspect {           // a bit like a Table in database.
     constructor(metadata = null ) { 

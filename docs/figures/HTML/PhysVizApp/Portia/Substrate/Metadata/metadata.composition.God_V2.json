@@ -1,0 +1,14 @@
+{
+    "comment": "This file tells how to build a God_v2 Thing. All capabilities.",
+    "semantic": {
+        "kind": "capability",
+        "granularity": "aggregate"
+    },
+    "composition": {
+        "capabilities": {
+            "Identity": {"roleName":"Identity", "capabilityName": "Identity"},
+            "GraphElement": {"roleName":"GraphElement", "capabilityName": "Node"},
+            "Set": {"roleName":"Set", "capabilityName": "Collection"}
+        }
+    }
+}

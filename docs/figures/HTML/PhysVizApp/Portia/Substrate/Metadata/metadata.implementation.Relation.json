@@ -4,10 +4,10 @@
     "implementation": {
         "aspects": {
             "Relation": {
-                "name": "OutgoingArcs",
-                "type": "Collection.Children",
-                "cls": "Collection",
-                "file": "./Metadata/metadata.implementation.Relation.js",
+                "name": "Relation",
+                "type": "Thing.Relation",
+                "cls": "Relation",
+                "file": "p-Relation.js",
                 "language": "JavaScript"
             }        
         }

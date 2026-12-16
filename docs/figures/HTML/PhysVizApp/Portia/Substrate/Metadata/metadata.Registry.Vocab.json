@@ -1,164 +1,232 @@
 {
-    "Comment" :  "file metadata.Registry.Vocab.json",
-    "Aggregate": {  
-                    "semantic":{
-                        "granularity": "Aggregate"
-                    },
-                    "composition": {  },  
-                    "implementation": {
-                        "dehydrated": true,
-                        "language": "json",
-                        "file": "./Metadata/metadata.implementation.Aggregate.json"
-                    }
+    "Comment": "file metadata.Registry.Vocab.json",
+    "Aggregate": {
+        "semantic": {
+            "granularity": "Aggregate",
+            "name": "Aggregate"
+        },
+        "composition": {
+            "capabilities": {}
+        },
+        "implementation": {
+            "dehydrated": true,
+            "language": "json",
+            "file": "./Metadata/metadata.implementation.Aggregate.json",
+            "aspects": {}
+        },
+        "typeName": "Aggregate"
+    },
+    "DefaultBaseObject": {
+        "semantic": {
+            "granularity": "Aggregate"
+        },
+        "composition": {},
+        "implementation": {
+            "dehydrated": true,
+            "language": "json",
+            "file": "./Metadata/metadata.implementation.Aggregate.json"
+        }
+    },
+    "BiGraph": {
+        "semantic": {
+            "granularity": "aspect",
+            "name": "BiGraph"
+        },
+        "composition": {
+            "capabilities": {
+                "Vertexes": {
+                    "roleName": "Vertexes",
+                    "capabilityName": "Collection"
                 },
-    "Space":    {   
-                    "semantic": {
-                        "kind": "capability",
-                        "granularity": "Aggregate",
-                        "className": "Space"
-                    },
-                    "composition": {     
-                        "dehydrated": true,                
-                        "language": "json",
-                        "file": "./Metadata/metadata.composition.Space.json"
-                    },
-                    "implementation": {
-                        "dehydrated": true,
-                        "language": "json",
-                        "file": "./Metadata/metadata.implementation.Space.json"
-                        
-                    }
-                },        
-    "Node":     {   "semantic":{
-                        "kind": "capability",
-                        "granularity": "aspect"
-                    },
-                    "composition": {
-                        "dehydrated": true,
-                        "language": "json",
-                        "file": "./Metadata/metadata.composition.Node.json" 
-                    },                    
-                    "implementation": {}
-                },
-    "Vertex":   {   
-                    "semantic" : {
-                        "kind": "capability",
-                        "granularity": "aspect",
-                        "className": "Vertex" 
-                    },  
-                    "composition": {},
-                    "implementation": {
-                        "dehydrated": true,
-                        "language": "json",
-                        "file": "./Metadata/metadata.implementation.Vertex.json"
-                    }
-                },
-    "Relation": {   "semantic":{
-                        "kind": "capability",
-                        "language": "json",
-                        "file": "./Metadata/metadata.implementation.Relation.json" ,
-                        "granularity":"aspect" 
-                    },
-                    "composition": {},
-                    "implementation": {
-                        "dehydrated": true,
-                        "language": "json",
-                        "file": "./Metadata/metadata.implementation.Relation.json"
-                    }
-                },
-    "God":      {   
-                    "semantic": {
-                        "granularity":"aggregate" 
-                    },
-                    "composition":{
-                        "dehydrated": true,
-                        "language": "json",
-                        "file": "./Metadata/metadata.composition.God.json" 
-                    },
-                    "implementation": {
-                        "instantiation":"transient",
-                        "baseObject":{
-                            "cls": "Aggregate",
-                            "file":"p-Aggregate.js",
-                            "language":"JavaScript"
-                        }                   
-                    }
-                },
-    "Identity": {   
-                    "semantic": {
-                        "granularity":"aspect"},
-                    "composition": {},
-                    "implementation": {
-                        "dehydrated": true,
-                        "language": "json",
-                        "file": "./Metadata/metadata.implementation.Identity.json"
-                    }
-                },
-    "Collection": {
-                   "semantic": {
-                        "granularity":"aspect"},
-                    "composition": {},
-                    "implementation": {
-                        "dehydrated": true,
-                        "language": "json",
-                        "file": "./Metadata/metadata.implementation.Collection.json"
-                    }
-                },
-    "query.men":{   "semantic": {
-                        "kind":"query",
-                        "language": "json",
-                        "file": "./Metadata/metadata.query.Man.json"
-                    }
-                },
-    "Package":  {   
-                    "semantic": {
-                        "granularity":"container"
-                    },
-                    "composition": {
-                    },
-                    "implementation": {
-                        "dehydrated": true,
-                        "language": "json",
-                        "file": "./Metadata/metadata.Package.json"
-                    }
-                },
-    "Member":   {   
-                    "semantic": {
-                        "granularity":"aspect"
-                    },
-                    "composition": {},
-                    "implementation": {
-                        "dehydrated": true,
-                        "language": "json",
-                        "file": "./Metadata/metadata.implementation.Member.json"
-                    }
-                },
-    "Registry":   {   
-                     "semantic": {
-                        "granularity":"aggregate"
-                    },
-                    "composition": { },
-                    "implementation": {
-                        "instantiation":"singleton",
-                        "baseObject":{
-                            "cls": "Aggregate",
-                            "file":"p-Aggregate.js",
-                            "language":"JavaScript"
-                        },
-                        "aspects": {
-                            "Identity": {
-                                "instantiation": "transient",
-                                "cls": "Identity",
-                                "file":"p-Identity.js",
-                                "language":"json"
-                            },
-                            "RegistryAspect": {
-                                "instantiation": "transient",
-                                "cls":"Registry",
-                                "file":"p-Registry.js",
-                                "language":"json"
-                            }
-                        }
-                    }
+                "Relations": {
+                    "roleName": "Relations",
+                    "capabilityName": "Collection"
                 }
             }
+        },
+        "implementation": {
+            "dehydrated": true,
+            "language": "json",
+            "file": "./Metadata/metadata.implementation.BiGraph.json",
+            "aspects": {}
+        }
+    },
+    "Space": {
+        "semantic": {
+            "kind": "capability",
+            "granularity": "Aggregate",
+            "className": "Space"
+        },
+        "composition": {
+            "dehydrated": true,
+            "language": "json",
+            "file": "./Metadata/metadata.composition.Space.json"
+        },
+        "implementation": {
+            "dehydrated": true,
+            "language": "json",
+            "file": "./Metadata/metadata.implementation.Space.json"
+        }
+    },
+    "Node": {
+        "semantic": {
+            "kind": "capability",
+            "granularity": "aspect"
+        },
+        "composition": {
+            "dehydrated": true,
+            "language": "json",
+            "file": "./Metadata/metadata.composition.Node.json"
+        },
+        "implementation": {}
+    },
+    "Vertex": {
+        "semantic": {
+            "kind": "capability",
+            "granularity": "aspect",
+            "className": "Vertex"
+        },
+        "composition": {},
+        "implementation": {
+            "dehydrated": true,
+            "language": "json",
+            "file": "./Metadata/metadata.implementation.Vertex.json"
+        }
+    },
+    "Relation": {
+        "semantic": {
+            "kind": "capability",
+            "granularity": "aspect",
+            "className": "Relation"
+        },
+        "composition": {},
+        "implementation": {
+            "dehydrated": true,
+            "language": "json",
+            "file": "./Metadata/metadata.implementation.Relation.json"
+        }
+    },
+    "God": {
+        "semantic": {
+            "granularity": "aggregate"
+        },
+        "composition": {
+            "dehydrated": true,
+            "language": "json",
+            "file": "./Metadata/metadata.composition.God.json"
+        },
+        "implementation": {
+            "instantiation": "transient",
+            "baseObject": {
+                "cls": "Aggregate",
+                "file": "p-Aggregate.js",
+                "language": "JavaScript"
+            }
+        }
+    },
+    "God_V2": {
+        "semantic": {
+            "granularity": "aggregate"
+        },
+        "composition": {
+            "dehydrated": true,
+            "language": "json",
+            "file": "./Metadata/metadata.composition.God_V2.json"
+        },
+        "implementation": {
+            "instantiation": "transient",
+            "baseObject": {
+                "cls": "Aggregate",
+                "file": "p-Aggregate.js",
+                "language": "JavaScript"
+            },
+            "aspects": {
+                "Identity": {
+                    "instantiation": "transient",
+                    "cls": "Identity",
+                    "file": "p-Identity.js",
+                    "language": "json"
+                }
+            }
+        }
+    },
+    "Identity": {
+        "semantic": {
+            "granularity": "aspect"
+        },
+        "composition": {},
+        "implementation": {
+            "dehydrated": true,
+            "language": "json",
+            "file": "./Metadata/metadata.implementation.Identity.json"
+        }
+    },
+    "Collection": {
+        "semantic": {
+            "granularity": "aspect"
+        },
+        "composition": {},
+        "implementation": {
+            "dehydrated": true,
+            "language": "json",
+            "file": "./Metadata/metadata.implementation.Collection.json"
+        }
+    },
+    "query.men": {
+        "semantic": {
+            "kind": "query",
+            "language": "json",
+            "file": "./Metadata/metadata.query.Man.json"
+        }
+    },
+    "Package": {
+        "semantic": {
+            "granularity": "container"
+        },
+        "composition": {},
+        "implementation": {
+            "dehydrated": true,
+            "language": "json",
+            "file": "./Metadata/metadata.Package.json"
+        }
+    },
+    "//Member": {
+        "semantic": {
+            "granularity": "aspect"
+        },
+        "composition": {},
+        "implementation": {
+            "dehydrated": true,
+            "language": "json",
+            "file": "./Metadata/metadata.implementation.Member.json"
+        }
+    },
+    "Registry": {
+        "semantic": {
+            "granularity": "aggregate"
+        },
+        "composition": {},
+        "implementation": {
+            "instantiation": "singleton",
+            "baseObject": {
+                "cls": "Aggregate",
+                "file": "p-Aggregate.js",
+                "language": "JavaScript"
+            },
+            "aspects": {
+                "Identity": {
+                    "instantiation": "transient",
+                    "cls": "Identity",
+                    "file": "p-Identity.js",
+                    "language": "json"
+                },
+                "RegistryAspect": {
+                    "instantiation": "transient",
+                    "cls": "Registry",
+                    "file": "p-Registry.js",
+                    "language": "json"
+                }
+            }
+        }
+    }
+}

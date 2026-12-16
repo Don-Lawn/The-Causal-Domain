@@ -3,8 +3,8 @@
     "comment2": "A node is something that can be a Vertex of a Relation, having both incoming and outgoing arcs",
     "composition": {
         "capabilities": [
-            "Vertex", 
-            "Relation"
+            {"roleName":"Identity",  "capabilityName": "Identity"},
+            {"roleName":"Vertex",  "capabilityName": "Vertex"}
         ]
     }
 }

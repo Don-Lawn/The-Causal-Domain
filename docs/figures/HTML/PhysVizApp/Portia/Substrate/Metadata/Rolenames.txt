@@ -1,0 +1,7 @@
+RoleNames
+
+- RoleName belongs to the composition usage of a capability.
+- Same capability may appear multiple times with different RoleNames.
+- Capabilities should ideally not care about their RoleName.
+- SmartFactory uses RoleName when assembling aggregates.
+- RoleName may override through normal merge precedence.

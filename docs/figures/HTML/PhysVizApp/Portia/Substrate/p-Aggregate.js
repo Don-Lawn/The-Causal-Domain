@@ -5,8 +5,9 @@ import { SmartPtr } from "./p-SmartPtr.js";
 import { Index } from "./p-Index.js";
 import { JSModule } from "./p-JSModule.js"; 
 import { Registry } from "./p-Registry.js";
-import { AssertNotNull } from "./p-assertions.js";
+import { Assert, AssertNotNull } from "./p-assertions.js";
 import { ListNav, BaseIterator } from "./p-BaseIterator.js";
+import { SmartFactory } from "./p-SmartFactory.js";
 
 export class Aggregate   // not really the whole aggregate - just the part that acts as the facade and holds the other parts
 
@@ -26,6 +27,7 @@ export class Aggregate   // not really the whole aggregate - just the part that 
     }
 
     addAspect(role, part) {
+        AssertNotNull(part, "Aggregate.addAspect", "part cannot be null");
         this.indexAspectToParts.addIndexEntry(role, part);
         part.setHost(this);
         part.role = role;
@@ -33,10 +35,11 @@ export class Aggregate   // not really the whole aggregate - just the part that 
 
 
     async addNewAspect(role, cls, objInstructions) {
-        const module = Registry.expandVocabItem(cls);
-        AssertNotNull (module, 'Aggregate.addNewPart', `Class '${cls}' not found in metadata.roles for aggregate type '${cls}'`);
-
-        const obj = module.createObject(objInstructions);
+        const ps = Registry.getMe().ResolveMetadata(role, cls);
+        const file = ps.tree.implementation.aspects[cls].file;
+        const language = ps.tree.implementation.aspects[cls].language;
+        const sf = SmartFactory.getMe();
+        const obj = await sf.createObjectFromSource(cls, file, language, objInstructions);
         this.addAspect(role, obj);
     }
 

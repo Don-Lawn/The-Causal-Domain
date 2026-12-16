@@ -1,11 +1,14 @@
 {
     "comment": "This file tells how to build a Children capability. ",
-    "metaLevel": "implementation",
-    "aspects": {
-        "collection": {
-            "name": "CollectionOfObjects",
-            "type": "Collection",
-            "cls": "Collection"
-        }        
+    "implementation": {
+        "aspects": {
+            "collection": {
+                "name": "Collection",
+                "type": "Thing.Collection",
+                "cls": "Collection",
+                "file": "p-Collection.js",
+                "language": "JavaScript"
+            }        
+        }
     }
 }

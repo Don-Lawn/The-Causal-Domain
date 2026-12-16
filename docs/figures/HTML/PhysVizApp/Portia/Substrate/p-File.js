@@ -12,6 +12,10 @@ export  class File
         return process.cwd();
     }
     
+    exists() {
+        return fs.existsSync(this.fileName);
+    }
+    
     readText() {
         return fs.readFileSync(this.fileName, 'utf8');
     }

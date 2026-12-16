@@ -92,7 +92,7 @@ export class SmartFactory {
         AssertNotNull(itemPS, `SmartFactory.prepareInstructions: Could not load item '${type}' from registry`);
         let tempPS = itemPS
 
-        let itemTypePS = Registry.loadJsonFile(type, itemPS.tree.file);
+        let itemTypePS = Registry.loadJsonFile(itemPS.tree.file);
         AssertNotNull(itemTypePS, `SmartFactory.prepareInstructions: Could not load item type '${type}' from file '${itemPS.tree.file}'`);
         tempPS.merge(itemTypePS);
 
@@ -105,7 +105,7 @@ export class SmartFactory {
     }
 
     // create from a cls/file/language
-    async _createObjectFromSource(cls, file, language, objInstructions) {   
+    async createObjectFromSource(cls, file, language, objInstructions) {   
         switch (language) {
             case "JavaScript":
                 AssertNotNull(file, `SmartFactory._createObjectFromSource: file is null for cls '${cls}'`);
@@ -120,27 +120,31 @@ export class SmartFactory {
  
         
     }
-    static async getThing( type, objInstructions = null) {
+    static async getThing( name, type, objInstructions = null) {
 //        let instructions = this.prepareInstructions(type, objInstructions);
 
         let sf = SmartFactory.getMe();        // this will force creation of smartFactory singleton.
         sf.reg =  Registry.getMe();
 
-        let ps = sf.reg.ResolveMetadata(type);
+        let ps = sf.reg.ResolveMetadata(name, type);
 
         let result ;
 
         // make the base object first, so that we can add aspects to it.
-        AssertNotNull (ps.tree.implementation.baseObject, `SmartFactory.build: No baseObject specified for item '${type}'`);
-        result = await sf._createObjectFromSource(
-            ps.tree.implementation.baseObject.cls, 
-            ps.tree.implementation.baseObject.file, 
-            ps.tree.implementation.baseObject.language, 
+        let baseObject = ps.tree.implementation.baseObject;
+        if (!baseObject){
+            baseObject = sf.reg.ResolveMetadata(name, "DefaultBaseObject");
+            baseObject = baseObject.tree.implementation.baseObject;
+        }
+        result = await sf.createObjectFromSource(
+            baseObject.cls, 
+            baseObject.file, 
+            baseObject.language, 
             objInstructions);
 
         // process each aspect in the implementation, and add it to the base object.
-        for (const [aspect, {cls, file, language}] of Object.entries(ps.tree.implementation.aspects)) {
-            let aspectObj = await sf._createObjectFromSource(cls, file, language, objInstructions);
+        for (const [aspect, {cls, file, language}] of Object.entries(ps.tree.implementation?.aspects)) {
+            let aspectObj = await sf.createObjectFromSource(cls, file, language, objInstructions);
             result.addAspect(aspect, aspectObj);
         }
 
@@ -150,7 +154,17 @@ export class SmartFactory {
         if (ps.tree.implementation.instantiation === "singleton") 
             sf._registerSingleton(type, result);
 
+        let ident = result.as("Identity");
+        AssertNotNull(ident, `SmartFactory.getThing: Identity aspect not found for object of type '${type}'`);
+        ident.name = name;
+
         return result;
+    }
+
+    addAspectToThing(thing, aspectRoleName,  aspectCls, objInstructions = null) {
+        let sf = SmartFactory.getMe();
+        let aspect = sf.getThing(aspectCls, objInstructions);
+        thing.addAspect(aspectRoleName, aspect);
     }
 
     MakeMinimalIdentityAspect( name, type, qualifiedType = null ) { 

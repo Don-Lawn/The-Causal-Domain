@@ -1,15 +1,15 @@
 {
     "comment": "This file tells how to build a Vertex capability. ",
     "comment2": "in a Graph, a Vertex is something that is pointed to by an Arc, from a Relation",
-    "implementation": {
+    "implementation": {        
         "aspects": {
             "Vertex": {
-                "name": "IncomingArcs",
-                "type": "Collection.Children",
-                "cls": "Collection",
+                "name": "Vertex",
+                "type": "Thing.Vertex",
+                "cls": "Vertex",
                 "file": "p-Vertex.js",
                 "language": "JavaScript"
-            }        
+            }
         }
     }
 }

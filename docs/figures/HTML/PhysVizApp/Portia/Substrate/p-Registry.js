@@ -15,7 +15,7 @@ export class Registry extends BaseAspect {
 
     constructor() {
         super("Registry", null);
-        this.debugPS ??=[]; // for debugging, keep track of all the property sets that have been resolved, so we can see what has been loaded.
+ //       this.debugPS ??=[]; // for debugging, keep track of all the property sets that have been resolved, so we can see what has been loaded.
     }
     
     static getMe() {
@@ -33,26 +33,25 @@ export class Registry extends BaseAspect {
             return;
         }
         this.vocabItems = new Index();
-        this.vocabRaw = this.loadJsonFile("vocab","./Metadata/metadata.Registry.vocab.json");
-        this.vocab = new PropertySet(this.vocabRaw);
+        this.vocab = this.loadJsonFile("./Metadata/metadata.Registry.vocab.json");
         this.initialised = true;
     }
 
 
 
-      _resolveSemanticName(name){
-        let item = this.vocab.tree[name];
-        AssertNotNull(item, `this._resolveSemanticName - No item found for key: ${name}
+      _resolveSemanticType(typeName){
+        let item = this.vocab.tree[typeName];
+        AssertNotNull(item, `this._resolveSemanticName - No item found for key: ${typeName}
             in file "./Metadata/metadata.Registry.vocab.json"`);
         const result = new PropertySet(item); 
-        result.tree.semantic.name = name;
-        result.tree.name = name;
+        result.tree.semantic.name = typeName;
+        result.tree.typeName = typeName;
         return result;
     }
 
-      _resolveMetadata(name){
-        let item = this._resolveSemanticName(name);
-        this.loadJsonFile(name, item.tree.language, item.tree.file);
+      _resolveMetadata(roleName, typeName){
+        let item = this._resolveSemanticType(roleName, typeName);
+        this.loadJsonFile(item.tree.file);
         return item;
     }
 
@@ -66,9 +65,11 @@ export class Registry extends BaseAspect {
 
      _resolveCapabilityComposition (ps) {
         if (ps.tree.composition && ps.tree.composition.capabilities) {
-            for (const capabilityName of ps.tree.composition.capabilities) {
-                console.log( ` resolving capability ${capabilityName}`);
-                let ps2 = this.ResolveMetadata(capabilityName);
+            for (const [roleName,  capability] of Object.entries(ps.tree.composition.capabilities)) {
+
+                console.log(`resolving ${roleName} capability ${capability.capabilityName}`);
+
+                let ps2 = this.ResolveMetadata(roleName, capability.capabilityName);
                 ps.merge(ps2);
             }
         }
@@ -77,9 +78,9 @@ export class Registry extends BaseAspect {
     _rehydrateSection(ps, sectionName) {
         let section = ps.tree[sectionName];
         if (section) {
-            console.log('=====> section ',sectionName,section);
+//            console.log('=====> section ',sectionName,section);
             if (section.dehydrated === true) {
-                ps=this.resolveFile(ps, section.language, section.file);
+                ps=this.resolveDehydratedFile(ps,section.file);
                 ps.tree[sectionName].dehydrated = false;
                 ps.rebuildFlat();
             }
@@ -95,19 +96,21 @@ export class Registry extends BaseAspect {
         return ps;       
     }
 
-     ResolveMetadata (name) {   
-        let ps = this._resolveSemanticName(name);
+     ResolveMetadata (roleName, typeName) {   
+        let ps = this._resolveSemanticType( typeName);
         // debugging aid - keep track of all the property sets that have been resolved, so we can see what has been loaded.
-        ps.debugId = this.debugPS.length;
-        this.debugPS.push(structuredClone(ps));
+//        ps.debugId = this.debugPS.length;
+//        this.debugPS.push(structuredClone(ps));
         //
-        console.log(`after this._resolveSemanticName ps=`, ps);
+//        console.log(`after this._resolveSemanticType ps=`, ps);
         this._rehydrateAll(ps);
-        console.log(`after this.rehydrateAll ps=`, ps);
+//        console.log(`after this.rehydrateAll ps=`, ps);
         this._resolveCapabilityComposition(ps);
-        console.log(`after this._resolveCapabilityComposition ps=`, ps);
+//        console.log(`after this._resolveCapabilityComposition ps=`, ps);
+        if (ps.tree.implementation.baseObject?.granularity === "aggregate") 
+            ps.tree.implementation.baseObject.name = roleName;
         return ps;
-    }
+    }   
 
      async loadFromJavaScript(itemKey, fileName, className) {
         const file = new JSModule(fileName, className);
@@ -117,29 +120,22 @@ export class Registry extends BaseAspect {
         return obj
     }
 
-     loadJsonFile(itemKey, fileName) {   
+     loadJsonFile(fileName) {   
         const file = new JsonFile(fileName);
         const myText = file.readText();
         const obj = JSON.parse(myText);
         const ps = new PropertySet(obj);
-        this.vocabItems.addIndexEntry(itemKey, ps);
+        //this.vocabItems.addIndexEntry(itemKey, ps);
         return ps;
     }
 
-    resolveFile(ps,language, fileName) {
-        AssertNotNull(language, `this.resolveFile: language is null for item '${ps.tree.key}'`);
-        AssertNotNull(fileName, `this.resolveFile: fileName is null for item '${ps.tree.key}'`); 
+    resolveDehydratedFile(ps,fileName) {
+        AssertNotNull(fileName, `this.resolveDehydratedFile: fileName is null for item '${ps.tree.key}'`);
         let ps2= new PropertySet();        
-        if (language === "json") {    // json is parsed as more metadata, and merged into the existing ps
-            ps2=this.loadJsonFile(ps.tree.key, fileName);
-            //ps.rebuildFlat();
-            //ps2.rebuildFlat();
-            ps.merge(ps2);
-            return ps;
-        } else if (language === "JavaScript") {  // javascript is loaded and an object made from it.
-            AssertNotImplemented(fileName, `this.resolveFile: language "JavaScript" is not supported for item '${fileName}'`);
-        }   
-    }           
+        ps2=this.loadJsonFile(fileName);
+        ps.merge(ps2);
+        return ps;  
+    }      
 }
 
 console.log("Finished loading Registry");
