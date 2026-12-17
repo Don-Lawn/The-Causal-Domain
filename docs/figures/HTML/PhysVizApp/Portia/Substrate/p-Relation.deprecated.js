@@ -34,7 +34,7 @@ export class Relation extends Vertex{
 
     }
 
-    static LinkVerticesDirectly (source, reverseRole, target, forwardRole) {
+    static LinkVerticesDirectly (source, target, forwardRole, reverseRole) {
         // add the arc from relation to target.
         let toArc = new Arc(source, forwardRole, target);
         // add the reverse arc from target to relation.
@@ -51,10 +51,10 @@ export class Relation extends Vertex{
     }
     
     static LinkVerticesWithArcs (source, target, arcForward, arcReverse) {
-        source.outgoingArcs.addMember(arcForward); // add the arc to the source's outgoing arcs
-        target.incomingArcs.addMember(arcForward); // add the arc to the target's incoming arcs
-        source.incomingArcs.addMember(arcReverse); // add the arc to the source's incoming arcs
-        target.outgoingArcs.addMember(arcReverse); // add the arc to the target's outgoing arcs
+        source.as("Relation").outgoingArcs.addMember(arcForward); // add the arc to the source's outgoing arcs
+        target.as("Vertex").incomingArcs.addMember(arcForward); // add the arc to the target's incoming arcs
+        source.as("Vertex").incomingArcs.addMember(arcReverse); // add the arc to the source's incoming arcs
+        target.as("asRelation").outgoingArcs.addMember(arcReverse); // add the arc to the target's outgoing arcs
     }
 
 }   

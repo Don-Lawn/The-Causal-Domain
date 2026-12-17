@@ -63,52 +63,51 @@ export class Registry extends BaseAspect {
         }
     }
 
-     _resolveCapabilityComposition (ps) {
+     _resolveCapabilityComposition (ps,substitutions) {
         if (ps.tree.composition && ps.tree.composition.capabilities) {
             for (const [roleName,  capability] of Object.entries(ps.tree.composition.capabilities)) {
+                
 
                 console.log(`resolving ${roleName} capability ${capability.capabilityName}`);
 
-                let ps2 = this.ResolveMetadata(roleName, capability.capabilityName);
+                let ps2 = this.ResolveMetadata(roleName, capability.capabilityName, {roleName})
                 ps.merge(ps2);
             }
         }
     }
 
-    _rehydrateSection(ps, sectionName) {
+    _rehydrateSection(ps, sectionName, substitutions = {}) {
         let section = ps.tree[sectionName];
         if (section) {
 //            console.log('=====> section ',sectionName,section);
             if (section.dehydrated === true) {
-                ps=this.resolveDehydratedFile(ps,section.file);
+                ps=this.resolveDehydratedFile(ps,section.file, substitutions);
                 ps.tree[sectionName].dehydrated = false;
                 ps.rebuildFlat();
             }
         }
     }
        
-     _rehydrateAll(ps) {
-        this._rehydrateSection (ps, "semantic");
-        this._rehydrateSection (ps, "composition");
-        this._rehydrateSection (ps, "implementation");
-   
+     _rehydrateAll(ps, substitutions = {}) {
+        this._rehydrateSection (ps, "semantic", substitutions);
+        this._rehydrateSection (ps, "composition", substitutions);
+        this._rehydrateSection (ps, "implementation", substitutions);
+
         //ps.rebuildFlat();     
         return ps;       
     }
 
-     ResolveMetadata (roleName, typeName) {   
+     ResolveMetadata (roleName, typeName, substitutions = {}) {   
         let ps = this._resolveSemanticType( typeName);
         // debugging aid - keep track of all the property sets that have been resolved, so we can see what has been loaded.
 //        ps.debugId = this.debugPS.length;
 //        this.debugPS.push(structuredClone(ps));
         //
-//        console.log(`after this._resolveSemanticType ps=`, ps);
-        this._rehydrateAll(ps);
+//       console.log(`after this._resolveSemanticType ps=`, ps);
+        this._rehydrateAll(ps, substitutions);
 //        console.log(`after this.rehydrateAll ps=`, ps);
-        this._resolveCapabilityComposition(ps);
+        this._resolveCapabilityComposition(ps, substitutions);
 //        console.log(`after this._resolveCapabilityComposition ps=`, ps);
-        if (ps.tree.implementation.baseObject?.granularity === "aggregate") 
-            ps.tree.implementation.baseObject.name = roleName;
         return ps;
     }   
 
@@ -120,19 +119,20 @@ export class Registry extends BaseAspect {
         return obj
     }
 
-     loadJsonFile(fileName) {   
+     loadJsonFile(fileName, substitutions = {}) {   
         const file = new JsonFile(fileName);
-        const myText = file.readText();
+        let myText = file.readText();
+        myText = file.applyTemplateSubstitutions(myText, substitutions);
         const obj = JSON.parse(myText);
         const ps = new PropertySet(obj);
         //this.vocabItems.addIndexEntry(itemKey, ps);
         return ps;
     }
 
-    resolveDehydratedFile(ps,fileName) {
+    resolveDehydratedFile(ps,fileName, substitutions = {}) {
         AssertNotNull(fileName, `this.resolveDehydratedFile: fileName is null for item '${ps.tree.key}'`);
         let ps2= new PropertySet();        
-        ps2=this.loadJsonFile(fileName);
+        ps2=this.loadJsonFile(fileName, substitutions);
         ps.merge(ps2);
         return ps;  
     }      

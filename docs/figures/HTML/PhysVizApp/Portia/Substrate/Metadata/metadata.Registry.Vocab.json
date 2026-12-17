@@ -6,13 +6,11 @@
             "name": "Aggregate"
         },
         "composition": {
-            "capabilities": {}
-        },
-        "implementation": {
             "dehydrated": true,
             "language": "json",
-            "file": "./Metadata/metadata.implementation.Aggregate.json",
-            "aspects": {}
+            "file": "./Metadata/metadata.composition.Aggregate.json"
+        },
+        "implementation": {
         },
         "typeName": "Aggregate"
     },
@@ -33,22 +31,11 @@
             "name": "BiGraph"
         },
         "composition": {
-            "capabilities": {
-                "Vertexes": {
-                    "roleName": "Vertexes",
-                    "capabilityName": "Collection"
-                },
-                "Relations": {
-                    "roleName": "Relations",
-                    "capabilityName": "Collection"
-                }
-            }
+            "dehydrated": true,
+            "file": "./Metadata/metadata.composition.BiGraph.json",
+            "language":"json"
         },
         "implementation": {
-            "dehydrated": true,
-            "language": "json",
-            "file": "./Metadata/metadata.implementation.BiGraph.json",
-            "aspects": {}
         }
     },
     "Space": {

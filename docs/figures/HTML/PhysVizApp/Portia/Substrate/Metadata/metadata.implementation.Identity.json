@@ -4,8 +4,8 @@
     "implementation": {
         "aspects": {
             "Identity": {
-                "name": "someThing",
-                "type": "Thing",
+                "name": "%roleName%",
+                "type": "Thing.Identity",
                 "cls": "Identity",
                 "language": "JavaScript",
                 "file":"p-Identity.js"

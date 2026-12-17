@@ -48,7 +48,7 @@ export class BiGraph extends BaseAspect {
     }   
 }
 
-CheckMetadataFor ( "BiGraph");
+//CheckMetadataFor ( "BiGraph");
 let gr = await SmartFactory.getThing("x", "BiGraph");
 
 CheckMetadataFor ( "Aggregate");
@@ -57,8 +57,8 @@ await ed.addNewAspect("vertex","Vertex");
 let don = await SmartFactory.getThing("Donald", "Aggregate");
 await don.addNewAspect("vertex", "Vertex");
 
-gr.as("vertexes").addVertex(ed);
-gr.as("vertexes").addVertex(don);
+gr.as("vertexes").addMember(ed);
+gr.as("vertexes").addMember(don);
 let fam = await SmartFactory.getThing("Family", "Aggregate");
 fam.addNewAspect("relation", "Relation");
 gr.addRelation(fam);

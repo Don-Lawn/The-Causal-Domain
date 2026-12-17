@@ -11,7 +11,7 @@
             },
         "aspects": {  
             "Identity": {
-                "name": "Identity",
+                "name": "%roleName%",
                 "type": "Thing.Identity",
                 "cls": "Identity",
                 "file": "p-Identity.js",

@@ -1,9 +1,9 @@
 {
-    "comment": "This file tells how to build a Children capability. ",
+    "comment": "This file tells how to build a Collection capability. ",
     "implementation": {
         "aspects": {
-            "collection": {
-                "name": "Collection",
+            "%roleName%": {
+                "name": "%roleName%",
                 "type": "Thing.Collection",
                 "cls": "Collection",
                 "file": "p-Collection.js",

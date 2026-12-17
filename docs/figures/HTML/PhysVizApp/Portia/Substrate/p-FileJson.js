@@ -24,6 +24,14 @@ export  class JsonFile extends File
         super(filename);
     }
 
+    applyTemplateSubstitutions(text, substitutions = {}) {
+        for (const [key, value] of Object.entries(substitutions)) {
+            text = text.replaceAll("%" + key + "%", () => String(value));
+        }
+        return text;
+    }
+
+
     serialise( object ) {
         return JSON.stringify(object, null, 4);
     }

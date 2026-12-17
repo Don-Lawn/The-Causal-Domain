@@ -54,6 +54,7 @@ export function CheckMetadataFor(typeName) {
     
         if (isDirty) {
             console.log(`Metadata for ${typeName} was updated.`);
+            return;
             console.log(item);
             const fileName = "./Metadata/metadata.Registry.vocab.json";
             const file = new JsonFile(fileName);

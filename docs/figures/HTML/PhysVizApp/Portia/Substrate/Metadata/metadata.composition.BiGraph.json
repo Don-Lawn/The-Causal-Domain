@@ -2,10 +2,10 @@
     "comment": "This file tells how to build a Bipartite Graph capability. ",
     "comment2": "A bipartite graph is a graph whose vertices can be divided into two disjoint sets such that no two vertices within the same set are adjacent.",
     "composition": {
-        "capabilities": [
-            {"roleName":"Identity",  "capabilityName": "Identity"},
-            {"roleName":"Vertexes",  "capabilityName": "Collection"},
-            {"roleName":"Relations",  "capabilityName": "Collection"}
-        ]
+        "capabilities": {
+            "identity": { "capabilityName": "Identity" },
+            "vertexes": { "capabilityName": "Collection" },
+            "relations": { "capabilityName": "Collection" }
+        }
     }
 }

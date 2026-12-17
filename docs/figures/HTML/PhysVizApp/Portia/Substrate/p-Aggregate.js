@@ -48,7 +48,9 @@ export class Aggregate   // not really the whole aggregate - just the part that 
     }
 
     as(role) {   
-        return this.indexAspectToParts.findObjectByKey(role);
+        let aspect = this.indexAspectToParts.findObjectByKey(role);
+        AssertNotNull(aspect, `Aggregate.as: Aspect not found for role '${role}'`);
+        return aspect;  
     }
 
     getAspectIterator () {

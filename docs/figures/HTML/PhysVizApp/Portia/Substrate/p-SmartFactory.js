@@ -120,20 +120,20 @@ export class SmartFactory {
  
         
     }
-    static async getThing( name, type, objInstructions = null) {
+    static async getThing( roleName, type, objInstructions = null) {
 //        let instructions = this.prepareInstructions(type, objInstructions);
 
         let sf = SmartFactory.getMe();        // this will force creation of smartFactory singleton.
         sf.reg =  Registry.getMe();
 
-        let ps = sf.reg.ResolveMetadata(name, type);
+        let ps = sf.reg.ResolveMetadata(roleName, type, {"roleName"  : roleName });
 
         let result ;
 
         // make the base object first, so that we can add aspects to it.
         let baseObject = ps.tree.implementation.baseObject;
         if (!baseObject){
-            baseObject = sf.reg.ResolveMetadata(name, "DefaultBaseObject");
+            baseObject = sf.reg.ResolveMetadata(roleName, "DefaultBaseObject");
             baseObject = baseObject.tree.implementation.baseObject;
         }
         result = await sf.createObjectFromSource(
@@ -143,9 +143,9 @@ export class SmartFactory {
             objInstructions);
 
         // process each aspect in the implementation, and add it to the base object.
-        for (const [aspect, {cls, file, language}] of Object.entries(ps.tree.implementation?.aspects)) {
+        for (const [roleName, {cls, file, language}] of Object.entries(ps.tree.implementation?.aspects)) {
             let aspectObj = await sf.createObjectFromSource(cls, file, language, objInstructions);
-            result.addAspect(aspect, aspectObj);
+            result.addAspect(roleName, aspectObj);
         }
 
         if (type ==="Registry" )
@@ -153,10 +153,6 @@ export class SmartFactory {
 
         if (ps.tree.implementation.instantiation === "singleton") 
             sf._registerSingleton(type, result);
-
-        let ident = result.as("Identity");
-        AssertNotNull(ident, `SmartFactory.getThing: Identity aspect not found for object of type '${type}'`);
-        ident.name = name;
 
         return result;
     }
@@ -171,15 +167,15 @@ export class SmartFactory {
         return new PropertySet ( { aspects: { Identity: { name: name, type: type, qualifiedType : qualifiedType } } });
     }
  
-    MakeGodThing( name, qualifiedType, objInstructions = null )
+    MakeGodThing( roleName, qualifiedType, objInstructions = null )
     {   
         let type="God";
         // make a minimal identity aspect to hold name and type.
-        let combinedLateInstructions =  this.MakeMinimalIdentityAspect (name, type, "Thing.God");
+        let combinedLateInstructions =  this.MakeMinimalIdentityAspect (roleName, type, "Thing.God");
         if (objInstructions)
             combinedLateInstructions.merge(objInstructions);
 
-        return this.getThing(type, combinedLateInstructions);
+        return this.getThing(roleName, type, combinedLateInstructions);
     }
 }
 console.log("Finished loading SmartFactory");

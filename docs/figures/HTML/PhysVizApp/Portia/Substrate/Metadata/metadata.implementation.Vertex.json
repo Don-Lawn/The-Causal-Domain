@@ -4,7 +4,7 @@
     "implementation": {        
         "aspects": {
             "Vertex": {
-                "name": "Vertex",
+                "name": "%roleName%",
                 "type": "Thing.Vertex",
                 "cls": "Vertex",
                 "file": "p-Vertex.js",

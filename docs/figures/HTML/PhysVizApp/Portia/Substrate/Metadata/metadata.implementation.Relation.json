@@ -4,7 +4,7 @@
     "implementation": {
         "aspects": {
             "Relation": {
-                "name": "Relation",
+                "name": "%roleName%",
                 "type": "Thing.Relation",
                 "cls": "Relation",
                 "file": "p-Relation.js",
