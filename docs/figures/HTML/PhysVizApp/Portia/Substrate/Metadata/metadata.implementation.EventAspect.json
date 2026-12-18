@@ -1,0 +1,22 @@
+{
+    "comment": "This file tells how to build a Relation capability. ",
+    "comment2": "in a Graph, a Relation is something that points to vertexes via Arcs",
+    "implementation": {
+        "aspects": {
+            "Relation": {
+                "name": "%roleName%",
+                "type": "Thing.Relation",
+                "cls": "Relation",
+                "file": "p-Relation.js",
+                "language": "JavaScript",
+                "initialisation":{
+                    "roleConstraints": {
+                        "instigator": { "capabilityName": "Identity", "minOccurs":0, "maxOccurs":1  },       
+                        "reporter"  : { "capabilityName": "Vertex",   "minOccurs":1, "maxOccurs":1 },
+                        "observer"  : { "capabilityName": "Vertex",   "minOccurs":0, "maxOccurs":-1 }
+                    }
+                }
+            }        
+        }
+    }
+}

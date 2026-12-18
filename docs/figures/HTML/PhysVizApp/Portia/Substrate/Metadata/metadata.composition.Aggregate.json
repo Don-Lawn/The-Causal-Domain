@@ -2,7 +2,7 @@
     "comment": "This file tells how to build an Aggregate. ",
     "composition": {
         "capabilities": {
-            "identity": { "capabilityName": "Identity" },
+            "Identity" { "capabilityName": "Identity" },
             "incomingArcs": { "capabilityName": "Collection" },
             "outgoingArcs": { "capabilityName": "Collection" }
         }

@@ -15,7 +15,7 @@ export class SmartPtr {
             target.usageCount=0;
         target.usageCount ++;
 
-        this.targetIdentity = target?.as("Identity") ?? null;
+        this.targetIdentity = target?.as("identity") ?? null;
     }   
 
     get() {

@@ -54,7 +54,7 @@ export class Relation extends Vertex{
         source.as("Relation").outgoingArcs.addMember(arcForward); // add the arc to the source's outgoing arcs
         target.as("Vertex").incomingArcs.addMember(arcForward); // add the arc to the target's incoming arcs
         source.as("Vertex").incomingArcs.addMember(arcReverse); // add the arc to the source's incoming arcs
-        target.as("asRelation").outgoingArcs.addMember(arcReverse); // add the arc to the target's outgoing arcs
+        target.as("Relation").outgoingArcs.addMember(arcReverse); // add the arc to the target's outgoing arcs
     }
 
 }   

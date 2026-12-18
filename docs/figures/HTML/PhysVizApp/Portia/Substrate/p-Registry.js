@@ -71,6 +71,28 @@ export class Registry extends BaseAspect {
                 console.log(`resolving ${roleName} capability ${capability.capabilityName}`);
 
                 let ps2 = this.ResolveMetadata(roleName, capability.capabilityName, {roleName})
+
+                console.log(
+    Object.keys(ps.flat).filter(
+        key => key.startsWith("implementation.aspects.")
+    )
+);
+                ps.merge(ps2);
+                console.log(
+    Object.keys(ps.flat).filter(
+        key => key.startsWith("implementation.aspects.")
+    )
+);
+            }
+        }
+    }   _resolveRoleComposition (ps,substitutions) {
+        if (ps.tree.composition && ps.tree.composition.roles) {
+            for (const [roleName,  capability] of Object.entries(ps.tree.composition.roles)) {
+                
+
+                console.log(`resolving ${roleName} capability ${capability.reverseRoleName}`);
+
+                let ps2 = this.ResolveMetadata(roleName, capability.reverseRoleName,substitutions )
                 ps.merge(ps2);
             }
         }
@@ -107,6 +129,7 @@ export class Registry extends BaseAspect {
         this._rehydrateAll(ps, substitutions);
 //        console.log(`after this.rehydrateAll ps=`, ps);
         this._resolveCapabilityComposition(ps, substitutions);
+//        this._resolveRoleComposition(ps, substitutions);
 //        console.log(`after this._resolveCapabilityComposition ps=`, ps);
         return ps;
     }   

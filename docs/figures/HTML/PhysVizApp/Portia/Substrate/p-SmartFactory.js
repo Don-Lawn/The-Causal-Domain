@@ -143,9 +143,14 @@ export class SmartFactory {
             objInstructions);
 
         // process each aspect in the implementation, and add it to the base object.
+        // but we must do identity FIRST, so that its there for the smartptr generation to aggregate/host
         for (const [roleName, {cls, file, language}] of Object.entries(ps.tree.implementation?.aspects)) {
             let aspectObj = await sf.createObjectFromSource(cls, file, language, objInstructions);
             result.addAspect(roleName, aspectObj);
+            
+            if (typeof aspectObj.initialise === "function") {
+                await aspectObj.initialise(objInstructions, ps.tree.implementation?.aspects[roleName].initialisation);
+            }
         }
 
         if (type ==="Registry" )

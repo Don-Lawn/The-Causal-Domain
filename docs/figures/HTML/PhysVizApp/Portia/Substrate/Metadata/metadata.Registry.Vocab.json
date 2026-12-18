@@ -82,17 +82,43 @@
     },
     "Relation": {
         "semantic": {
-            "kind": "capability",
             "granularity": "aspect",
             "className": "Relation"
         },
-        "composition": {},
+        "composition": {
+            "dehydrated": true,
+            "language": "json",
+            "file": "./Metadata/metadata.composition.Relation.json"
+        },
         "implementation": {
             "dehydrated": true,
             "language": "json",
             "file": "./Metadata/metadata.implementation.Relation.json"
         }
+    },    
+    "Event": {
+        "semantic": {
+            "granularity": "aggregation"
+        },
+        "composition": {
+                "dehydrated": true,
+                "language": "json",
+                "file": "./Metadata/metadata.composition.Event.json"
+        },
+        "implementation": {
+        }
     },
+    "EventAspect": {
+        "semantic": {
+            "granularity": "aspect"
+        },
+        "composition": {},
+        "implementation": {
+            "dehydrated": true,
+            "language": "json",
+            "file": "./Metadata/metadata.implementation.EventAspect.json"
+        }
+    }, 
     "God": {
         "semantic": {
             "granularity": "aggregate"

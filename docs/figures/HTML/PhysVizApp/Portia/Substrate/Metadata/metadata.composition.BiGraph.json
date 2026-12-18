@@ -3,7 +3,7 @@
     "comment2": "A bipartite graph is a graph whose vertices can be divided into two disjoint sets such that no two vertices within the same set are adjacent.",
     "composition": {
         "capabilities": {
-            "identity": { "capabilityName": "Identity" },
+            "Identity" { "capabilityName": "Identity" },
             "vertexes": { "capabilityName": "Collection" },
             "relations": { "capabilityName": "Collection" }
         }
